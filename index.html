@@ -731,7 +731,7 @@ Respond ONLY with a valid JSON object with exactly three keys: "complaint", "cau
       headers:{
         'Content-Type':'application/json'
       },
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1000,messages:[{role:'user',content:prompt}]})
     });
     const data=await resp.json();
     if (data.error) throw new Error(data.error.message);
