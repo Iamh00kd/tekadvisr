@@ -238,6 +238,21 @@
   .c-sec-1 .c-sec-tag { color: var(--blue-text); } .c-sec-2 .c-sec-tag { color: var(--green-text); } .c-sec-3 .c-sec-tag { color: var(--amber-text); }
   .card-more { background: var(--surface); margin-bottom: 16px; }
   .card-more .field > label { font-size: 13px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .meas-sets .pick { font-size: 13px; padding: 6px 12px; }
+  .meas-head, .meas-row { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 30px; gap: 8px; align-items: center; }
+  .meas-head { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 6px; }
+  .meas-row { margin-bottom: 8px; }
+  .meas-row input { font-family: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); padding: 8px 10px; width: 100%; }
+  .meas-row input:focus { outline: none; border-color: var(--blue-border); }
+  .meas-row .m-out { border-color: var(--red-border); }
+  .meas-del { border: none; background: none; color: var(--text3); font-size: 18px; cursor: pointer; }
+  .add-meas-btn { align-self: flex-start; margin-top: 8px; font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: var(--radius); border: 1px dashed var(--border2); background: var(--surface); color: var(--text2); cursor: pointer; }
+  @media (max-width: 600px) {
+    .meas-head { display: none !important; }
+    .meas-row { grid-template-columns: 1fr 1fr 30px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+    .meas-row .m-item { grid-column: 1 / 3; }
+    .meas-row .meas-del { grid-row: 1; grid-column: 3; }
+  }
   .step-nav { display: flex; gap: 10px; margin-top: 8px; position: sticky; bottom: 0; padding: 12px 0 16px; background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
   .step-nav .generate-btn { margin-top: 0; flex: 1; }
   .back-btn { padding: 13px 20px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); font-family: inherit; font-size: 15px; color: var(--text2); cursor: pointer; }
@@ -449,6 +464,14 @@
         <div class="label-row"><label for="cause">What did the tech find? Include the tests and readings.</label><button class="mic-btn" data-for="cause" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
         <textarea id="cause" rows="4" placeholder="e.g. GDS self-diag, cyl 2 misfire count 45/1000. Swapped coils 2 and 3, misfire moved to cyl 3. Coil 2 secondary resistance open, spec 6–9 kΩ."></textarea>
         <div class="field-help">Readings with the spec next to them are what make a cause hold up in an audit.</div>
+      </div>
+      <div class="field mb18">
+        <label>Measurements &amp; specs <span class="opt">tap a set to add the usual readings</span></label>
+        <div class="chip-row meas-sets" id="meas-sets"></div>
+        <div class="meas-head hidden" id="meas-head"><span>What was measured</span><span>Reading</span><span>Spec</span><span></span></div>
+        <div id="meas-list"></div>
+        <button class="add-meas-btn" onclick="addMeas()">+ Add a measurement</button>
+        <div class="field-help">Enter the spec from service info for this vehicle. Rows with no reading are left out of the story.</div>
       </div>
       <div class="dtc-row">
         <div class="field">
@@ -738,6 +761,7 @@ function applyPreset() {
     return;
   }
   const p = PRESETS[val];
+  if (PRESET_MEAS[val] && !filledMeas().length) addMeasSet(PRESET_MEAS[val]);
   if (MAINT_KEYS.includes(val)) {
     hint.textContent = p.hint + ' — routine service, fields filled in.';
     if (!c.value) c.value = p.c;
@@ -885,6 +909,7 @@ function collectInputs() {
       opCode: val('wt-opcode'),
       verifs: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value),
       vnote: val('wt-vnote'),
+      meas: filledMeas().map(m => ({ item: m.item.trim(), reading: withUnit(m.reading.trim(), m.phR), spec: withUnit(m.spec.trim(), m.phR) })),
     }
   };
 }
@@ -973,6 +998,8 @@ Warranty details entered by the tech:
 - Failure mode: ${show(w.failure)}
 - TSB / campaign / procedure followed: ${show(w.tsb)}
 - Labor op code: ${show(w.opCode)}
+- Measurements (reading vs spec, as entered by the tech):
+${w.meas.length ? w.meas.map(m => `  • ${m.item}: ${m.reading}${m.spec ? ' (spec ' + m.spec + ')' : ' (no spec entered)'}`).join('\n') : '  (none entered)'}
 - Repair verification performed (ONLY these were done): ${verifList}
 - Other verification: ${show(w.vnote)}
 
@@ -980,6 +1007,7 @@ ${qaBlock}
 
 ${SHARED_RULES}
 6. Never cite a TSB, campaign, or bulletin number unless the tech entered it.
+6a. Put every entered measurement in the CAUSE as the reading against its spec (e.g. "LF rotor measured 26.2 mm, below the 26.4 mm discard spec"). Never invent or fill in a spec that was not entered; if a measurement has no spec, state the reading only. Before/after readings (such as alignment) go in the cause (before) and correction (after).
 7. Write so the customer can understand what was done (BAR), while staying technically precise for an auditor.
 8. Do not describe parts as OEM, aftermarket, new, used, genuine, or rebuilt in the story. That belongs on the parts lines of the RO, not in the 3 Cs.
 9. Routine maintenance (oil change, rotation, scheduled service, inspection) has no failure to prove. For those, items B, D, and E do not apply: do not ask about them, and do not flag them.
@@ -1257,7 +1285,7 @@ function updateStrength() {
   const items = [
     ['Concern verified', !!w.verified],
     ['How it was verified', !!w.how],
-    ['Test readings', /\d/.test(val('cause')) && val('cause').length > 25],
+    ['Test readings', filledMeas().length > 0 || (/\d/.test(val('cause')) && val('cause').length > 25)],
     ['Failed part', !!w.part],
     ['How it failed', !!w.failure],
     ['Repair verified', w.verifs.length > 0 || !!w.vnote],
@@ -1308,7 +1336,7 @@ const DRAFT_IDS = ['vin-input','year','make','model','mileage','engine','preset'
   'wt-verified','wt-how','wt-diag','wt-part','wt-failure','wt-vnote','wt-partno','wt-opcode','wt-tsb','wt-dtcstatus'];
 function saveDraft() {
   try {
-    const d = { dtcs: dtcList, f: {}, v: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value) };
+    const d = { meas: measList, dtcs: dtcList, f: {}, v: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value) };
     DRAFT_IDS.forEach(id => d.f[id] = document.getElementById(id)?.value || '');
     sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
   } catch(e) {}
@@ -1320,6 +1348,7 @@ function loadDraft() {
   DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && d.f[id]) el.value = d.f[id]; });
   document.querySelectorAll('.wt-v').forEach(x => x.checked = (d.v || []).includes(x.value));
   dtcList = d.dtcs || []; renderChips();
+  measList = d.meas || []; renderMeas();
     if (val('preset')) applyPreset();
   syncVerifiedChips();
   if (val('year') && val('make') && val('model')) scheduleRecallLookup();
@@ -1338,6 +1367,75 @@ function newRo() {
 document.addEventListener('input', e => { saveDraft(); if (['complaint','cause','correction'].includes(e.target.id)) document.getElementById('error-area').innerHTML = ''; if (currentStep === 2) updateStrength(); });
 document.addEventListener('change', e => { saveDraft(); if (currentStep === 2) updateStrength(); });
 window.addEventListener('DOMContentLoaded', () => { loadDraft(); updateNav(); });
+
+
+/* ─── MEASUREMENTS & SPECS ──────────────────────────────────── */
+let measList = [];   // {item, reading, spec}
+const MEAS_SETS = {
+  brakes:     { label:'Brakes', rows:[
+    ['LF pad thickness','mm','min spec'],['RF pad thickness','mm','min spec'],['LR pad thickness','mm','min spec'],['RR pad thickness','mm','min spec'],
+    ['LF rotor thickness','mm','discard spec'],['RF rotor thickness','mm','discard spec'],['LR rotor thickness','mm','discard spec'],['RR rotor thickness','mm','discard spec'],
+    ['Rotor runout','mm','max spec']]},
+  alignment:  { label:'Alignment', rows:[
+    ['LF camber','before → after','spec range'],['RF camber','before → after','spec range'],['LF caster','before → after','spec range'],['RF caster','before → after','spec range'],
+    ['Front total toe','before → after','spec range'],['Rear total toe','before → after','spec range'],['Thrust angle','before → after','spec range']]},
+  resistance: { label:'Resistance / circuit', rows:[
+    ['Primary resistance','Ω','spec'],['Secondary resistance','kΩ','spec'],['Voltage drop','V','max spec']]},
+  misfire:    { label:'Misfire', rows:[
+    ['Misfire count, cyl __','per 1000 rev',''],['Coil secondary resistance','kΩ','spec'],['Compression, cyl __','psi','spec / variance']]},
+  battery:    { label:'Battery & charging', rows:[
+    ['Battery voltage at rest','V','spec'],['CCA tested / rated','CCA','rated'],['Charging voltage at idle','V','spec range']]},
+  draw:       { label:'Parasitic draw', rows:[
+    ['Parasitic draw after sleep','mA','max spec'],['Draw after pulling fuse __','mA','']]},
+  ac:         { label:'A/C pressures', rows:[
+    ['Low side pressure','psi','spec range'],['High side pressure','psi','spec range'],['Center vent temp','°F','spec'],['Ambient temp','°F','']]},
+  cooling:    { label:'Cooling system', rows:[
+    ['Cooling system pressure test','psi / held __ min','spec'],['Radiator cap test','psi','spec']]},
+  fuel:       { label:'Fuel pressure', rows:[
+    ['Fuel pressure, key on engine off','psi','spec'],['Fuel pressure, idle','psi','spec']]},
+  compression:{ label:'Compression', rows:[
+    ['Cyl 1 compression','psi','spec'],['Cyl 2 compression','psi','spec'],['Cyl 3 compression','psi','spec'],['Cyl 4 compression','psi','spec']]},
+  tires:      { label:'Tires', rows:[
+    ['LF tread depth','/32"','min'],['RF tread depth','/32"','min'],['LR tread depth','/32"','min'],['RR tread depth','/32"','min'],['Tire pressure set to','psi','placard']]},
+  oil:        { label:'Oil consumption', rows:[
+    ['Oil added at start of test','qt',''],['Miles driven during test','mi',''],['Oil used','qt per 1,000 mi','max spec']]},
+};
+const PRESET_MEAS = {
+  brake_noise:'brakes', brake_pedal:'brakes', alignment:'alignment', tie_rod:'alignment',
+  engine_misfire:'misfire', check_engine:'resistance', battery_drain:'draw', no_start:'battery',
+  ac_no_cool:'ac', ac_noise:'ac', overheating:'cooling', coolant_leak:'cooling', heat_no_work:'cooling',
+  tire_rotation:'tires', oil_consumption:'oil', abs_light:'resistance', hvac_electric:'resistance',
+};
+let measPh = []; // placeholders per row
+function buildMeasSets() {
+  document.getElementById('meas-sets').innerHTML = Object.entries(MEAS_SETS)
+    .map(([k, v]) => `<button class="pick" onclick="addMeasSet('${k}')">+ ${v.label}</button>`).join('');
+}
+function addMeasSet(key) {
+  const set = MEAS_SETS[key]; if (!set) return;
+  set.rows.forEach(r => { if (!measList.some(m => m.item === r[0])) measList.push({ item: r[0], reading: '', spec: '', phR: r[1], phS: r[2], _tpl: true }); });
+  renderMeas(); saveDraft();
+}
+function addMeas() { measList.push({ item: '', reading: '', spec: '', phR: 'reading', phS: 'spec' }); renderMeas(); const rows = document.querySelectorAll('.meas-row .m-item'); rows[rows.length - 1]?.focus(); }
+function delMeas(i) { measList.splice(i, 1); renderMeas(); saveDraft(); updateStrength(); }
+function setMeas(i, field, el) { measList[i][field] = el.value; if (field === 'item') measList[i]._tpl = false; saveDraft(); updateStrength(); }
+function renderMeas() {
+  document.getElementById('meas-head').classList.toggle('hidden', !measList.length);
+  document.getElementById('meas-list').innerHTML = measList.map((m, i) => `
+    <div class="meas-row">
+      <input class="m-item" value="${escHtml(m.item)}" placeholder="e.g. Coil 2 secondary resistance" oninput="setMeas(${i},'item',this)" aria-label="What was measured">
+      <input class="m-read" value="${escHtml(m.reading)}" placeholder="${escHtml(m.phR || 'reading')}" oninput="setMeas(${i},'reading',this)" aria-label="Reading">
+      <input class="m-spec" value="${escHtml(m.spec)}" placeholder="${escHtml(m.phS || 'spec')}" oninput="setMeas(${i},'spec',this)" aria-label="Spec">
+      <button class="meas-del" onclick="delMeas(${i})" title="Remove">×</button>
+    </div>`).join('');
+}
+function withUnit(v, unit) {
+  // "26.2" + unit "mm" -> "26.2 mm" (only when the tech typed a bare number and the row has a real unit)
+  if (!v || !unit || /before|reading|per 1000/.test(unit) || /[a-zA-Z°%Ω"\/]/.test(v)) return v;
+  return v + ' ' + unit.replace(/^\//, '/');
+}
+function filledMeas() { return measList.filter(m => m.item.trim() && m.reading.trim()); }
+window.addEventListener('DOMContentLoaded', () => { buildMeasSets(); renderMeas(); });
 
 /* ─── DARK MODE ──────────────────────────────────────────────── */
 function toggleDark() {
