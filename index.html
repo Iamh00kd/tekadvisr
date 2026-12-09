@@ -446,13 +446,13 @@
         <textarea id="complaint" placeholder="e.g. car shakes at idle and the check engine light is on, worse when cold"></textarea>
       </div>
       <div class="field">
-        <label>Was the concern verified?</label>
+        <label>Concern verified <span class="opt">check all that apply</span></label>
         <input type="hidden" id="wt-verified">
-        <div class="chip-row" id="verified-chips">
-          <button class="pick" data-v="Yes — technician duplicated the concern" onclick="pickVerified(this)">Duplicated it</button>
-          <button class="pick" data-v="Yes — confirmed through DTC / scan data" onclick="pickVerified(this)">Confirmed by codes / data</button>
-          <button class="pick" data-v="Yes — confirmed by visual inspection" onclick="pickVerified(this)">Saw it visually</button>
-          <button class="pick" data-v="No — could not duplicate" onclick="pickVerified(this)">Could not duplicate</button>
+        <div class="check-grid" id="verified-chips">
+          <label class="check-item"><input type="checkbox" class="wt-cv" value="Yes — technician duplicated the concern" onchange="pickVerified(this)">Duplicated it</label>
+          <label class="check-item"><input type="checkbox" class="wt-cv" value="Yes — confirmed through DTC / scan data" onchange="pickVerified(this)">Confirmed by codes / data</label>
+          <label class="check-item"><input type="checkbox" class="wt-cv" value="Yes — confirmed by visual inspection" onchange="pickVerified(this)">Saw it visually</label>
+          <label class="check-item"><input type="checkbox" class="wt-cv" value="No — could not duplicate" onchange="pickVerified(this)">Could not duplicate</label>
         </div>
         <input id="wt-how" type="text" class="mt10" placeholder="How? e.g. idled cold 5 min, felt shake, MIL on">
       </div>
@@ -1266,19 +1266,19 @@ function updateNav() {
 }
 
 /* ─── WARRANTY PROOF HELPERS ────────────────────────────────── */
-function pickVerified(b) {
-  const already = b.classList.contains('on');
-  document.querySelectorAll('#verified-chips .pick').forEach(x => x.classList.remove('on', 'no'));
-  document.getElementById('wt-verified').value = already ? '' : b.dataset.v;
-  if (!already) { b.classList.add('on'); if (b.dataset.v.startsWith('No')) b.classList.add('no'); }
+function pickVerified(cb) {
+  const boxes = Array.from(document.querySelectorAll('.wt-cv'));
+  if (cb.checked) {
+    // "Could not duplicate" can't be combined with the "Yes" options
+    const no = cb.value.startsWith('No');
+    boxes.forEach(x => { if (x !== cb && x.value.startsWith('No') !== no) x.checked = false; });
+  }
+  document.getElementById('wt-verified').value = boxes.filter(x => x.checked).map(x => x.value).join('; ');
   updateStrength(); saveDraft();
 }
 function syncVerifiedChips() {
-  const v = val('wt-verified');
-  document.querySelectorAll('#verified-chips .pick').forEach(x => {
-    const on = x.dataset.v === v;
-    x.classList.toggle('on', on); x.classList.toggle('no', on && v.startsWith('No'));
-  });
+  const v = val('wt-verified').split('; ');
+  document.querySelectorAll('.wt-cv').forEach(x => x.checked = v.includes(x.value));
 }
 function updateStrength() {
   const w = collectInputs().wt;
