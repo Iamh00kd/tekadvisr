@@ -201,7 +201,7 @@
   .type-btn.big { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border-radius: var(--radius); padding: 12px 16px; flex: 1; min-width: 160px; text-align: left; }
   .type-btn.big strong { font-size: 15px; }
   .type-btn.big small { font-size: 12px; font-weight: 400; opacity: 0.85; }
-  .step[data-step="2"] .field > label, .step[data-step="3"] .field > label, .label-row label { font-size: 14px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .step[data-step="2"] .field > label, .label-row label { font-size: 14px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; }
   .opt { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: none; letter-spacing: 0; margin-left: 4px; }
   .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .mic-btn { border: 1px solid var(--border2); background: var(--surface); border-radius: 99px; width: 34px; height: 30px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
@@ -232,6 +232,12 @@
   .strength-bar div.full { background: var(--green-border); }
   .strength-items { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--text3); }
   .strength-items .ok { color: var(--green-text); font-weight: 600; }
+  .c-sec { border-left: 3px solid var(--border2); }
+  .c-sec-1 { border-left-color: var(--blue-border); } .c-sec-2 { border-left-color: var(--green-border); } .c-sec-3 { border-left-color: var(--amber-border); }
+  .c-sec-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 12px; }
+  .c-sec-1 .c-sec-tag { color: var(--blue-text); } .c-sec-2 .c-sec-tag { color: var(--green-text); } .c-sec-3 .c-sec-tag { color: var(--amber-text); }
+  .card-more { background: var(--surface); margin-bottom: 16px; }
+  .card-more .field > label { font-size: 13px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; }
   .step-nav { display: flex; gap: 10px; margin-top: 8px; position: sticky; bottom: 0; padding: 12px 0 16px; background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
   .step-nav .generate-btn { margin-top: 0; flex: 1; }
   .back-btn { padding: 13px 20px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); font-family: inherit; font-size: 15px; color: var(--text2); cursor: pointer; }
@@ -279,11 +285,9 @@
   <div class="stepper" id="stepper">
     <button class="step-dot" data-go="1" onclick="goStep(1)"><span class="num">1</span><span class="lbl">Vehicle</span></button>
     <span class="step-line"></span>
-    <button class="step-dot" data-go="2" onclick="goStep(2)"><span class="num">2</span><span class="lbl">What happened</span></button>
+    <button class="step-dot" data-go="2" onclick="goStep(2)"><span class="num">2</span><span class="lbl">The repair</span></button>
     <span class="step-line"></span>
-    <button class="step-dot" data-go="3" onclick="goStep(3)"><span class="num">3</span><span class="lbl">Proof</span></button>
-    <span class="step-line"></span>
-    <button class="step-dot" data-go="4" onclick="goStep(4)"><span class="num" id="story-num">4</span><span class="lbl">Story</span></button>
+    <button class="step-dot" data-go="4" onclick="goStep(4)"><span class="num" id="story-num">3</span><span class="lbl">Story</span></button>
     <button class="new-ro-btn" onclick="newRo()" title="Clear everything and start a new RO">+ New RO</button>
   </div>
 
@@ -347,15 +351,15 @@
     </div>
   </section>
 
-  <!-- ═══════════ STEP 2: WHAT HAPPENED ═══════════ -->
+  <!-- ═══════════ STEP 2: THE REPAIR (concern / cause / correction + proof) ═══════════ -->
   <section class="step hidden" data-step="2">
     <div class="step-head">
-      <div class="step-title">What happened?</div>
-      <div class="step-sub">Write it like you'd say it. English, Spanish, or shop shorthand all work. Tap 🎤 to talk instead of type.</div>
+      <div class="step-title">Tell us about the repair</div>
+      <div class="step-sub">Write it like you'd say it. English, Spanish, or shop shorthand all work, and you can tap 🎤 to talk. Leave out anything that wasn't done. TekAdvisr never adds tests, readings, or checks you didn't enter, and the more you fill in, the stronger the story.</div>
     </div>
 
     <div class="card">
-      <div class="field mb14">
+      <div class="field">
         <label>Quick start <span class="opt">optional</span></label>
         <select id="preset" onchange="applyPreset()">
           <option value="">— Pick a common repair to see examples —</option>
@@ -418,55 +422,15 @@
         </select>
         <div class="preset-hint" id="preset-hint"></div>
       </div>
-
-      <div class="field mb14">
-        <div class="label-row"><label for="complaint">1. What's the customer's concern?</label><button class="mic-btn" data-for="complaint" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
-        <textarea id="complaint" placeholder="e.g. car makes a clicking noise when turning left going slow"></textarea>
-      </div>
-      <div class="field mb14">
-        <div class="label-row"><label for="cause">2. What did the tech find?</label><button class="mic-btn" data-for="cause" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
-        <textarea id="cause" placeholder="e.g. found front left CV axle boot torn, grease loss, clicking on articulation"></textarea>
-      </div>
-      <div class="field mb14">
-        <div class="label-row"><label for="correction">3. What was done to fix it?</label><button class="mic-btn" data-for="correction" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
-        <textarea id="correction" placeholder="e.g. replaced front left CV axle assembly, test drove, noise resolved"></textarea>
-      </div>
-
-      <div class="dtc-row">
-        <div class="field">
-          <label>Trouble codes <span class="opt">optional</span></label>
-          <input id="dtc-input" type="text" autocapitalize="characters" placeholder="e.g. P0302 — press Enter to add, add several with spaces" maxlength="40" onkeydown="if(event.key==='Enter')addDtc()" onblur="addDtc()">
-        </div>
-        <button class="dtc-add-btn" onclick="addDtc()">+ Add</button>
-      </div>
-      <div class="dtc-chips" id="dtc-chips"></div>
-
-      <details class="more mt14">
-        <summary>Parts and op codes <span class="opt">optional</span></summary>
-        <div class="field mt10">
-          <label id="parts-label">Other parts replaced / op codes</label>
-          <input id="parts" type="text" placeholder="e.g. CV axle #49500-1234, op code 0395">
-        </div>
-      </details>
-      <div class="mic-note hidden" id="mic-lang-row">Talking in: <button class="lang-btn active" data-lang="en-US" onclick="setMicLang(this)">English</button><button class="lang-btn" data-lang="es-US" onclick="setMicLang(this)">Español</button></div>
-    </div>
-  </section>
-
-  <!-- ═══════════ STEP 3: PROOF ═══════════ -->
-  <section class="step hidden" data-step="3">
-    <div class="step-head">
-      <div class="step-title">Back it up</div>
-      <div class="step-sub">Every story gets written to stand up to a warranty audit or a California BAR review. Tap what applies and fill in what the tech actually did. Leave anything blank that wasn't done. TekAdvisr never adds tests, values, or checks you didn't enter. The more you fill in here, the stronger the story.</div>
     </div>
 
-    <div class="strength" id="strength">
-      <div class="strength-top"><span>Story strength</span><span id="strength-label">0 of 6</span></div>
-      <div class="strength-bar"><div id="strength-fill"></div></div>
-      <div class="strength-items" id="strength-items"></div>
-    </div>
-
-    <div class="card wt-card" id="wt-card">
+    <div class="card c-sec c-sec-1">
+      <div class="c-sec-tag">C1 · Concern</div>
       <div class="field mb18">
+        <div class="label-row"><label for="complaint">What's the customer's concern?</label><button class="mic-btn" data-for="complaint" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="complaint" placeholder="e.g. car shakes at idle and the check engine light is on, worse when cold"></textarea>
+      </div>
+      <div class="field">
         <label>Was the concern verified?</label>
         <input type="hidden" id="wt-verified">
         <div class="chip-row" id="verified-chips">
@@ -475,28 +439,45 @@
           <button class="pick" data-v="Yes — confirmed by visual inspection" onclick="pickVerified(this)">Saw it visually</button>
           <button class="pick" data-v="No — could not duplicate" onclick="pickVerified(this)">Could not duplicate</button>
         </div>
-        <input id="wt-how" type="text" class="mt10" placeholder="How? e.g. road test 25–35 mph light throttle, felt shudder">
+        <input id="wt-how" type="text" class="mt10" placeholder="How? e.g. idled cold 5 min, felt shake, MIL on">
       </div>
+    </div>
 
+    <div class="card c-sec c-sec-2">
+      <div class="c-sec-tag">C2 · Cause</div>
       <div class="field mb18">
-        <div class="label-row"><label for="wt-diag">What tests were done, and what were the readings?</label><button class="mic-btn" data-for="wt-diag" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
-        <textarea id="wt-diag" placeholder="e.g. GDS self-diag. Cyl 2 misfire count 45/1000 rev. Swapped coils 2↔3 — misfire moved to cyl 3. Coil 2 secondary resistance open (spec 6–9 kΩ)."></textarea>
+        <div class="label-row"><label for="cause">What did the tech find? Include the tests and readings.</label><button class="mic-btn" data-for="cause" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="cause" rows="4" placeholder="e.g. GDS self-diag, cyl 2 misfire count 45/1000. Swapped coils 2 and 3, misfire moved to cyl 3. Coil 2 secondary resistance open, spec 6–9 kΩ."></textarea>
         <div class="field-help">Readings with the spec next to them are what make a cause hold up in an audit.</div>
       </div>
-
-      <div class="grid2 mb18">
+      <div class="dtc-row">
+        <div class="field">
+          <label>Trouble codes <span class="opt">optional</span></label>
+          <input id="dtc-input" type="text" autocapitalize="characters" placeholder="e.g. P0302 — press Enter to add, add several with spaces" maxlength="40" onkeydown="if(event.key==='Enter')addDtc()" onblur="addDtc()">
+        </div>
+        <button class="dtc-add-btn" onclick="addDtc()">+ Add</button>
+      </div>
+      <div class="dtc-chips mb18" id="dtc-chips"></div>
+      <div class="grid2">
         <div class="field">
           <label>Which part failed?</label>
           <input id="wt-part" type="text" placeholder="e.g. Ignition coil, cylinder 2">
         </div>
         <div class="field">
           <label>How did it fail?</label>
-          <input id="wt-failure" type="text" placeholder="e.g. open secondary winding — no spark">
+          <input id="wt-failure" type="text" placeholder="e.g. open secondary winding, no spark">
         </div>
       </div>
+    </div>
 
+    <div class="card c-sec c-sec-3">
+      <div class="c-sec-tag">C3 · Correction</div>
       <div class="field mb18">
-        <label>How was the repair verified? <span class="opt">tap all that were done</span></label>
+        <div class="label-row"><label for="correction">What was done to fix it?</label><button class="mic-btn" data-for="correction" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="correction" placeholder="e.g. replaced cylinder 2 ignition coil, cleared codes"></textarea>
+      </div>
+      <div class="field">
+        <label>How was the repair checked? <span class="opt">tap all that were done</span></label>
         <div class="chip-row">
           <label class="pick-check"><input type="checkbox" class="wt-v" value="Road tested — concern no longer present"><span>Road test — concern gone</span></label>
           <label class="pick-check"><input type="checkbox" class="wt-v" value="Cleared DTCs and rechecked — no codes returned"><span>Codes cleared &amp; rechecked</span></label>
@@ -505,31 +486,28 @@
           <label class="pick-check"><input type="checkbox" class="wt-v" value="Operational / function test passed"><span>Function test passed</span></label>
           <label class="pick-check"><input type="checkbox" class="wt-v" value="Calibration / relearn / initialization completed"><span>Calibration / relearn done</span></label>
         </div>
-        <input id="wt-vnote" type="text" class="mt10" placeholder="Anything else? e.g. 15-mile road test with customer's conditions">
+        <input id="wt-vnote" type="text" class="mt10" placeholder="Anything else? e.g. 15-mile road test in the customer's conditions">
       </div>
-
-      <details class="more" id="wt-more">
-        <summary>Part number, TSB, op code, freeze frame <span class="opt">adds detail auditors like</span></summary>
-        <div class="grid2 mt14 mb14">
-          <div class="field">
-            <label>Causal part number</label>
-            <input id="wt-partno" type="text" placeholder="e.g. 27300-2M300">
-          </div>
-          <div class="field">
-            <label>Labor op code</label>
-            <input id="wt-opcode" type="text" placeholder="e.g. 27300R00">
-          </div>
-        </div>
-        <div class="field mb14">
-          <label>TSB / campaign / procedure followed</label>
-          <input id="wt-tsb" type="text" placeholder="e.g. TSB 20-01-017H, or 'shop manual'">
-        </div>
-        <div class="field">
-          <label>Code status &amp; freeze frame</label>
-          <input id="wt-dtcstatus" type="text" placeholder="e.g. P0302 current, P0300 history — freeze frame 2,100 rpm, 41 mph">
-        </div>
-      </details>
     </div>
+
+    <details class="more card-more">
+      <summary>Part number, op code, TSB, freeze frame, other parts <span class="opt">adds detail auditors like</span></summary>
+      <div class="grid2 mt14 mb14">
+        <div class="field"><label>Failed part number</label><input id="wt-partno" type="text" placeholder="e.g. 27300-2M300"></div>
+        <div class="field"><label>Labor op code</label><input id="wt-opcode" type="text" placeholder="e.g. 27300R00"></div>
+      </div>
+      <div class="field mb14"><label>TSB / campaign / procedure followed</label><input id="wt-tsb" type="text" placeholder="e.g. TSB 20-01-017H, or 'shop manual'"></div>
+      <div class="field mb14"><label>Code status &amp; freeze frame</label><input id="wt-dtcstatus" type="text" placeholder="e.g. P0302 current, P0300 history — freeze frame 2,100 rpm, 41 mph"></div>
+      <div class="field"><label id="parts-label">Other parts replaced</label><input id="parts" type="text" placeholder="e.g. spark plug cyl 2"></div>
+    </details>
+
+    <div class="strength" id="strength">
+      <div class="strength-top"><span>Story strength</span><span id="strength-label">0 of 6</span></div>
+      <div class="strength-bar"><div id="strength-fill"></div></div>
+      <div class="strength-items" id="strength-items"></div>
+    </div>
+    <div class="mic-note hidden" id="mic-lang-row">Talking in: <button class="lang-btn active" data-lang="en-US" onclick="setMicLang(this)">English</button><button class="lang-btn" data-lang="es-US" onclick="setMicLang(this)">Español</button></div>
+    <input type="hidden" id="wt-diag">
   </section>
 
   <!-- ═══════════ STEP 4: STORY ═══════════ -->
@@ -983,14 +961,13 @@ ${vehicleBlock(d)}
 
 Tech notes:
 - Customer concern: ${d.complaint}
-- Tech findings (cause): ${d.cause}
+- Tech findings (cause), including tests and readings: ${d.cause}
 - Repair performed (correction): ${d.correction}
 
 Warranty details entered by the tech:
 - Concern verified: ${show(w.verified)}
 - How verified: ${show(w.how)}
 - DTC status / freeze frame: ${show(w.dtcStatus)}
-- Diagnostic steps and test results: ${show(w.diag)}
 - Causal part: ${show(w.part)}
 - Causal part number: ${show(w.partNo)}
 - Failure mode: ${show(w.failure)}
@@ -1120,7 +1097,7 @@ function renderInterview(questions) {
       <div class="bottom-row">
         <button class="primary-btn" onclick="submitInterview()">Write Story With These Answers</button>
         <button class="regen-btn" onclick="submitInterview()" title="Writes the story now and lists what's missing">Skip — Write &amp; Flag Gaps</button>
-        <button class="regen-btn" onclick="goStep(roType==='WT'?3:2, true)">← Edit my notes</button>
+        <button class="regen-btn" onclick="goStep(2, true)">← Edit my notes</button>
       </div>
     </div>`;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1196,7 +1173,7 @@ function renderResults(r) {
     <div class="bottom-row">
       <button class="copy-all-btn" onclick="copyAll(this)">Copy All 3 Cs</button>
       <button class="regen-btn" onclick="generate(lastOpts)">Regenerate</button>
-      <button class="regen-btn" onclick="goStep(roType==='WT'?3:2, true)">← Edit my notes</button>
+      <button class="regen-btn" onclick="goStep(2, true)">← Edit my notes</button>
     </div>
     <div style="height:24px;"></div>`;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1224,15 +1201,15 @@ async function copyAll(btn) {
 
 /* ─── STEPS ─────────────────────────────────────────────────── */
 let currentStep = 1;
-function stepList() { return roType === 'WT' ? [1,2,3,4] : [1,2,4]; }
+function stepList() { return [1,2,4]; }
 function goStep(n, fromCode) {
   if (n === 4 && !fromCode && !document.getElementById('results').innerHTML.trim()) { startGenerate(); return; }
-  if (n === 3 && roType !== 'WT') n = 2;
+  if (n === 3) n = 2;
   currentStep = n;
   document.querySelectorAll('.step').forEach(sec => sec.classList.toggle('hidden', +sec.dataset.step !== n));
   if (!fromCode || n !== 4) document.getElementById('error-area').innerHTML = '';
   updateNav();
-  if (n === 3) updateStrength();
+  if (n === 2) updateStrength();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function nextStep() {
@@ -1280,7 +1257,7 @@ function updateStrength() {
   const items = [
     ['Concern verified', !!w.verified],
     ['How it was verified', !!w.how],
-    ['Test readings', w.diag.length > 10],
+    ['Test readings', /\d/.test(val('cause')) && val('cause').length > 25],
     ['Failed part', !!w.part],
     ['How it failed', !!w.failure],
     ['Repair verified', w.verifs.length > 0 || !!w.vnote],
@@ -1358,8 +1335,8 @@ function newRo() {
   try { sessionStorage.removeItem(DRAFT_KEY); } catch(e) {}
   location.reload();
 }
-document.addEventListener('input', e => { saveDraft(); if (currentStep === 3) updateStrength(); });
-document.addEventListener('change', e => { saveDraft(); if (currentStep === 3) updateStrength(); });
+document.addEventListener('input', e => { saveDraft(); if (['complaint','cause','correction'].includes(e.target.id)) document.getElementById('error-area').innerHTML = ''; if (currentStep === 2) updateStrength(); });
+document.addEventListener('change', e => { saveDraft(); if (currentStep === 2) updateStrength(); });
 window.addEventListener('DOMContentLoaded', () => { loadDraft(); updateNav(); });
 
 /* ─── DARK MODE ──────────────────────────────────────────────── */
