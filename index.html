@@ -212,9 +212,10 @@
   .lang-btn.active { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .pick { font-family: inherit; font-size: 14px; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); cursor: pointer; }
+  .pick.on::before { content: '✓ '; }
   .pick.on { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
   .pick.on.no { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
-  .pick-check { cursor: pointer; }
+  .field label.pick-check, .pick-check { cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 14px; color: var(--text); }
   .pick-check input { position: absolute; opacity: 0; pointer-events: none; }
   .pick-check span { display: inline-block; font-size: 14px; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); }
   .pick-check input:checked + span { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
@@ -459,7 +460,7 @@
     </div>
 
     <div class="strength" id="strength">
-      <div class="strength-top"><span>Claim strength</span><span id="strength-label">0 of 6</span></div>
+      <div class="strength-top"><span>Story strength</span><span id="strength-label">0 of 6</span></div>
       <div class="strength-bar"><div id="strength-fill"></div></div>
       <div class="strength-items" id="strength-items"></div>
     </div>
@@ -469,10 +470,10 @@
         <label>Was the concern verified?</label>
         <input type="hidden" id="wt-verified">
         <div class="chip-row" id="verified-chips">
-          <button class="pick" data-v="Yes — technician duplicated the concern" onclick="pickVerified(this)">✓ Duplicated it</button>
-          <button class="pick" data-v="Yes — confirmed through DTC / scan data" onclick="pickVerified(this)">✓ Confirmed by codes / data</button>
-          <button class="pick" data-v="Yes — confirmed by visual inspection" onclick="pickVerified(this)">✓ Saw it visually</button>
-          <button class="pick" data-v="No — could not duplicate" onclick="pickVerified(this)">✗ Could not duplicate</button>
+          <button class="pick" data-v="Yes — technician duplicated the concern" onclick="pickVerified(this)">Duplicated it</button>
+          <button class="pick" data-v="Yes — confirmed through DTC / scan data" onclick="pickVerified(this)">Confirmed by codes / data</button>
+          <button class="pick" data-v="Yes — confirmed by visual inspection" onclick="pickVerified(this)">Saw it visually</button>
+          <button class="pick" data-v="No — could not duplicate" onclick="pickVerified(this)">Could not duplicate</button>
         </div>
         <input id="wt-how" type="text" class="mt10" placeholder="How? e.g. road test 25–35 mph light throttle, felt shudder">
       </div>
