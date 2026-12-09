@@ -279,29 +279,20 @@
     <button class="step-dot" data-go="1" onclick="goStep(1)"><span class="num">1</span><span class="lbl">Vehicle</span></button>
     <span class="step-line"></span>
     <button class="step-dot" data-go="2" onclick="goStep(2)"><span class="num">2</span><span class="lbl">What happened</span></button>
-    <span class="step-line wt-only hidden"></span>
-    <button class="step-dot wt-only hidden" data-go="3" onclick="goStep(3)"><span class="num">3</span><span class="lbl">Warranty proof</span></button>
     <span class="step-line"></span>
-    <button class="step-dot" data-go="4" onclick="goStep(4)"><span class="num" id="story-num">3</span><span class="lbl">Story</span></button>
+    <button class="step-dot" data-go="3" onclick="goStep(3)"><span class="num">3</span><span class="lbl">Proof</span></button>
+    <span class="step-line"></span>
+    <button class="step-dot" data-go="4" onclick="goStep(4)"><span class="num" id="story-num">4</span><span class="lbl">Story</span></button>
     <button class="new-ro-btn" onclick="newRo()" title="Clear everything and start a new RO">+ New RO</button>
   </div>
 
   <!-- ═══════════ STEP 1: VEHICLE ═══════════ -->
   <section class="step" data-step="1">
     <div class="step-head">
-      <div class="step-title">What kind of RO, and what vehicle?</div>
+      <div class="step-title">What vehicle?</div>
       <div class="step-sub">Scan or type the VIN. TekAdvisr fills in the vehicle and checks for open recalls.</div>
     </div>
 
-    <div class="card">
-      <div class="section-label">RO Type</div>
-      <div class="type-row">
-        <button class="type-btn big active-cp" onclick="setType('CP')" id="btn-CP"><strong>Customer Pay</strong><small>Clean, professional story</small></button>
-        <button class="type-btn big" onclick="setType('WT')" id="btn-WT"><strong>Warranty</strong><small>Audit-proof story, asks for proof</small></button>
-        <button class="type-btn big" onclick="setType('IN')" id="btn-IN"><strong>Internal</strong><small>Short and factual</small></button>
-      </div>
-      <div class="type-note hidden" id="wt-type-note">Warranty mode checks the story the way an auditor would. You'll get one extra step for the proof, and if anything a claim needs is still missing, TekAdvisr asks before it writes.</div>
-    </div>
 
     <div class="card">
       <div class="section-label">Vehicle</div>
@@ -452,7 +443,7 @@
       <details class="more mt14">
         <summary>Parts and op codes <span class="opt">optional</span></summary>
         <div class="field mt10">
-          <label id="parts-label">Parts / Labor Op Codes</label>
+          <label id="parts-label">Other parts replaced / op codes</label>
           <input id="parts" type="text" placeholder="e.g. CV axle #49500-1234, op code 0395">
         </div>
       </details>
@@ -460,11 +451,11 @@
     </div>
   </section>
 
-  <!-- ═══════════ STEP 3: WARRANTY PROOF (Warranty only) ═══════════ -->
+  <!-- ═══════════ STEP 3: PROOF ═══════════ -->
   <section class="step hidden" data-step="3">
     <div class="step-head">
-      <div class="step-title">Prove it to the auditor</div>
-      <div class="step-sub">Tap what applies and fill in what the tech actually did. Leave anything blank that wasn't done. TekAdvisr never adds tests, values, or checks you didn't enter, and it will ask about anything important that's missing.</div>
+      <div class="step-title">Back it up</div>
+      <div class="step-sub">Every story gets written to stand up to a warranty audit or a California BAR review. Tap what applies and fill in what the tech actually did. Leave anything blank that wasn't done. TekAdvisr never adds tests, values, or checks you didn't enter, and it will ask about anything important that's missing.</div>
     </div>
 
     <div class="strength" id="strength">
@@ -500,6 +491,19 @@
         <div class="field">
           <label>How did it fail?</label>
           <input id="wt-failure" type="text" placeholder="e.g. open secondary winding — no spark">
+        </div>
+      </div>
+
+      <div class="field mb18">
+        <label>What was installed? <span class="opt">BAR requires new, used, rebuilt, or reconditioned</span></label>
+        <input type="hidden" id="part-cond">
+        <div class="chip-row" id="cond-chips">
+          <button class="pick" data-v="New OEM" onclick="pickCond(this)">New OEM</button>
+          <button class="pick" data-v="New aftermarket" onclick="pickCond(this)">New aftermarket</button>
+          <button class="pick" data-v="Remanufactured / rebuilt" onclick="pickCond(this)">Reman / rebuilt</button>
+          <button class="pick" data-v="Reconditioned" onclick="pickCond(this)">Reconditioned</button>
+          <button class="pick" data-v="Used" onclick="pickCond(this)">Used</button>
+          <button class="pick" data-v="No parts — adjustment, service, or software only" onclick="pickCond(this)">No parts</button>
         </div>
       </div>
 
@@ -558,7 +562,7 @@
 const WORKER_URL = 'https://tekadvisr-api.miguelt0904.workers.dev';
 const MODEL = 'claude-sonnet-5-5';
 
-let roType = 'CP';
+let roType = 'WT'; // one standard for every RO: audit-ready
 let dtcList = [];
 let recallTimer = null;
 let panelOpen = false;
@@ -754,17 +758,7 @@ async function lookupVin() {
 /* ─── RO TYPE ───────────────────────────────────────────────── */
 function setType(t) {
   roType = t;
-  ['CP','WT','IN'].forEach(x => {
-    document.getElementById('btn-'+x).className = 'type-btn big'+(x===t?' active-'+x.toLowerCase():'');
-  });
-  const wt = t === 'WT';
-  document.getElementById('wt-type-note').classList.toggle('hidden', !wt);
-  document.querySelectorAll('.wt-only').forEach(e => e.classList.toggle('hidden', !wt));
-  document.getElementById('story-num').textContent = wt ? '4' : '3';
-  document.getElementById('parts-label').textContent = wt ? 'Other Parts Replaced' : 'Parts / Labor Op Codes';
-  if (!wt && currentStep === 3) currentStep = 2;
   updateNav();
-  saveDraft();
 }
 
 /* ─── PRESET ────────────────────────────────────────────────── */
@@ -925,6 +919,7 @@ function collectInputs() {
       opCode: val('wt-opcode'),
       verifs: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value),
       vnote: val('wt-vnote'),
+      cond: val('part-cond'),
     }
   };
 }
@@ -985,7 +980,7 @@ function buildWarrantyPrompt(d, opts, allowQuestions) {
 
   const stepRule = allowQuestions
     ? `DECIDE FIRST:
-If checklist item B, D, E, or H is missing, or too vague to survive an audit, DO NOT write the story yet. Instead return:
+If checklist item B, D, E, G (part condition), or H is missing, or too vague to survive an audit, DO NOT write the story yet. Instead return:
 {"mode":"questions","questions":[{"q":"...","why":"..."}]}
 - 2 to 4 questions, most important first, about THIS repair only.
 - Each "q" is short and specific, like a warranty administrator asking the tech (e.g. "What was the fuel pressure reading, and what is the spec?").
@@ -995,7 +990,7 @@ If checklist item B, D, E, or H is missing, or too vague to survive an audit, DO
 If nothing critical is missing, write the story instead.`
     : `Questions are NOT allowed this time. Write the story now using only what is available, and list every remaining gap in audit.flags.`;
 
-  return `You are a senior warranty administrator at a Hyundai dealership writing the 3 Cs story for a WARRANTY repair order. The manufacturer's warranty auditors will read this story. Claims get charged back when the story does not prove the failure, does not identify the causal part and how it failed, or claims work that is not documented.
+  return `You are a senior service writer and warranty administrator at a California franchise dealership writing the 3 Cs story for a repair order. EVERY story is held to the same standard, whether the work is warranty, customer pay, or internal: it must survive a manufacturer warranty audit AND a California Bureau of Automotive Repair (BAR) review. Warranty claims get charged back when the story does not prove the failure, does not identify the causal part and how it failed, or claims work that is not documented. BAR requires every service and repair, including diagnosis, to be described clearly enough for the customer to understand what was done, and every part to be identified, including whether it is new, used, rebuilt, or reconditioned.
 
 ${vehicleBlock(d)}
 
@@ -1014,6 +1009,7 @@ Warranty details entered by the tech:
 - Failure mode: ${show(w.failure)}
 - TSB / campaign / procedure followed: ${show(w.tsb)}
 - Labor op code: ${show(w.opCode)}
+- Condition of part(s) installed: ${show(w.cond)}
 - Repair verification performed (ONLY these were done): ${verifList}
 - Other verification: ${show(w.vnote)}
 
@@ -1021,6 +1017,9 @@ ${qaBlock}
 
 ${SHARED_RULES}
 6. Never cite a TSB, campaign, or bulletin number unless the tech entered it.
+7. Write so the customer can understand what was done (BAR), while staying technically precise for an auditor.
+8. In the correction, state the condition of each part installed (new OEM, aftermarket, rebuilt, reconditioned, used) ONLY if the tech entered it.
+9. Routine maintenance (oil change, rotation, scheduled service, inspection) has no failure to prove. For those, items B, D, and E do not apply: do not ask about them, and do not flag them.
 
 WARRANTY CHECKLIST — a claim-ready story has all of these:
 A. Specific customer concern (what, when, under what conditions).
@@ -1029,7 +1028,7 @@ C. DTCs with status (current/history), if any were present.
 D. Diagnostic path: the tests performed and their results, with measured values against spec where it applies.
 E. Causal part named (with part number if given) and its specific failure mode.
 F. TSB / campaign / service manual procedure referenced if one was followed.
-G. Correction that repairs the causal part identified in the cause.
+G. Correction that repairs the causal part identified in the cause, with the part's condition (new / used / rebuilt / reconditioned) if parts were installed.
 H. Verification that the repair fixed the concern — only what was actually performed.
 
 ${stepRule}
@@ -1037,11 +1036,11 @@ ${stepRule}
 STORY FORMAT (when writing):
 - COMPLAINT: Starts with "Customer states". The concern in the customer's terms, specific. No DTCs, no diagnosis.
 - CAUSE: Starts with how the technician verified the concern. Then DTCs and status, diagnostic steps and results, then the causal part and its failure mode. Reference the TSB/procedure if one was entered.
-- CORRECTION: Past tense. What was replaced or repaired (causal part, part number if given), procedure followed if entered, then only the verification actually performed.
+- CORRECTION: Past tense. What was replaced or repaired (causal part, part number and condition if given), procedure followed if entered, then only the verification actually performed.
 - No sentence limit — complete enough to defend the claim, no filler. Usually 2-6 sentences per section.
 
 AUDIT (when writing):
-- "status": "claim_ready" only if A, B, D, E, G and H are all clearly supported by the input. Otherwise "needs_info".
+- "status": "claim_ready" only if A, B, D, E, G and H (or, for routine maintenance, A, G and H) are all clearly supported by the input. Otherwise "needs_info".
 - "flags": one short, actionable line per missing or weak item, written to the tech (e.g. "No measured value supports the cause — add the test reading and spec."). Empty array if claim_ready.
 
 Respond ONLY with valid JSON, no markdown. Story shape:
@@ -1120,7 +1119,7 @@ function renderInterview(questions) {
   goStep(4, true);
   el.innerHTML = `
     <div class="interview-card">
-      <div class="interview-title">Before writing this — a warranty auditor would ask:</div>
+      <div class="interview-title">Before writing this — an auditor would ask:</div>
       <div class="interview-sub">Answer what you can. If something wasn't done, leave it blank — don't guess. The answers go straight into the story.</div>
       ${currentQuestions.map((q, i) => `
         <div class="field iq">
@@ -1170,12 +1169,12 @@ function renderAudit(r) {
     const ready = r.audit && r.audit.status === 'claim_ready' && flags.length === 0;
     if (ready) {
       return `<div class="audit-box audit-ready">
-        <div class="audit-head"><span class="audit-pill">Claim-ready</span> Story covers verification, diagnosis, causal part, and repair verification.</div>
+        <div class="audit-head"><span class="audit-pill">Audit-ready</span> Story covers verification, diagnosis, the failed part, and repair verification.</div>
         <div class="audit-sub">Still read it before it goes on the RO — you know the repair, the AI doesn't.</div>
       </div>`;
     }
     return `<div class="audit-box audit-needs">
-      <div class="audit-head"><span class="audit-pill">Needs info</span> Fix these before submitting the claim</div>
+      <div class="audit-head"><span class="audit-pill">Needs info</span> Fix these before this goes on the RO</div>
       <ul class="audit-list">${(flags.length ? flags : ['Story is missing items an auditor expects — review the inputs.']).map(f => `<li>${escHtml(f)}</li>`).join('')}</ul>
       <div class="audit-sub">Go back and add the missing details, then rewrite. Or edit the story directly below.</div>
     </div>`;
@@ -1197,7 +1196,7 @@ function renderResults(r) {
   const el = document.getElementById('results');
   goStep(4, true);
   el.innerHTML = `
-    <div class="results-header">${roType === 'WT' ? 'Warranty Story' : 'Generated 3 Cs'}</div>
+    <div class="results-header">3 Cs Story</div>
     ${renderAudit(r)}
     <div class="edit-hint">Click any section to edit before copying.</div>
     ${items.map(i => `
@@ -1272,7 +1271,7 @@ function updateNav() {
   btn.classList.toggle('hidden', currentStep === 4);
   if (!btn.disabled) {
     const next = list[i + 1];
-    btn.textContent = next === 4 ? (roType === 'WT' ? 'Review & Write Warranty Story' : 'Write the 3 Cs') : 'Next →';
+    btn.textContent = next === 4 ? 'Review & Write Story' : 'Next →';
   }
 }
 
@@ -1283,6 +1282,17 @@ function pickVerified(b) {
   document.getElementById('wt-verified').value = already ? '' : b.dataset.v;
   if (!already) { b.classList.add('on'); if (b.dataset.v.startsWith('No')) b.classList.add('no'); }
   updateStrength(); saveDraft();
+}
+function pickCond(b) {
+  const already = b.classList.contains('on');
+  document.querySelectorAll('#cond-chips .pick').forEach(x => x.classList.remove('on'));
+  document.getElementById('part-cond').value = already ? '' : b.dataset.v;
+  if (!already) b.classList.add('on');
+  saveDraft();
+}
+function syncCondChips() {
+  const v = val('part-cond');
+  document.querySelectorAll('#cond-chips .pick').forEach(x => x.classList.toggle('on', x.dataset.v === v));
 }
 function syncVerifiedChips() {
   const v = val('wt-verified');
@@ -1344,10 +1354,10 @@ function alertBox(msg) {
 /* ─── DRAFT (kept only while this tab is open) ──────────────── */
 const DRAFT_KEY = 'tekadvisr-draft';
 const DRAFT_IDS = ['vin-input','year','make','model','mileage','engine','preset','complaint','cause','correction','parts',
-  'wt-verified','wt-how','wt-diag','wt-part','wt-failure','wt-vnote','wt-partno','wt-opcode','wt-tsb','wt-dtcstatus'];
+  'wt-verified','part-cond','wt-how','wt-diag','wt-part','wt-failure','wt-vnote','wt-partno','wt-opcode','wt-tsb','wt-dtcstatus'];
 function saveDraft() {
   try {
-    const d = { roType, dtcs: dtcList, f: {}, v: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value) };
+    const d = { dtcs: dtcList, f: {}, v: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value) };
     DRAFT_IDS.forEach(id => d.f[id] = document.getElementById(id)?.value || '');
     sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
   } catch(e) {}
@@ -1359,9 +1369,8 @@ function loadDraft() {
   DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && d.f[id]) el.value = d.f[id]; });
   document.querySelectorAll('.wt-v').forEach(x => x.checked = (d.v || []).includes(x.value));
   dtcList = d.dtcs || []; renderChips();
-  if (d.roType) setType(d.roType);
-  if (val('preset')) applyPreset();
-  syncVerifiedChips();
+    if (val('preset')) applyPreset();
+  syncVerifiedChips(); syncCondChips();
   if (val('year') && val('make') && val('model')) scheduleRecallLookup();
 }
 let newRoArmed = null;
