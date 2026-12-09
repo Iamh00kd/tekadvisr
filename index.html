@@ -30,6 +30,7 @@
     --logo-hex: #38bdf8; --logo-stroke: #0f172a; --logo-cross: #0f172a;
   }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.2s, color 0.2s; }
+  .hidden { display: none !important; }
   .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 32px; display: flex; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 10; }
   .topbar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .topbar-wordmark { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.03em; }
@@ -41,15 +42,17 @@
   .dark-toggle:hover { background: var(--border); }
   .layout { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
   .page-title { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.02em; }
-  .page-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+  .page-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; line-height: 1.5; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px; }
   .section-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .section-label .note { font-weight: 400; font-size: 11px; color: var(--text3); text-transform: none; letter-spacing: 0; }
   .type-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .type-btn { font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); font-family: inherit; transition: all 0.12s; }
   .type-btn:hover { background: var(--surface2); }
   .type-btn.active-cp { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); }
   .type-btn.active-wt { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
   .type-btn.active-in { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+  .type-note { font-size: 12px; color: var(--text2); margin-top: 10px; line-height: 1.5; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
   .field { display: flex; flex-direction: column; gap: 5px; }
@@ -58,6 +61,8 @@
   .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; cursor: pointer; }
   .field textarea { min-height: 82px; line-height: 1.55; }
   .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--blue-border); box-shadow: 0 0 0 3px rgba(24,95,165,0.08); }
+  .field input::placeholder, .field textarea::placeholder { color: var(--text3); }
+  .mb14 { margin-bottom: 14px; }
   .preset-hint { font-size: 12px; color: var(--text3); font-style: italic; min-height: 16px; }
   .dtc-row { display: flex; gap: 8px; align-items: flex-end; }
   .dtc-row .field { flex: 1; }
@@ -67,6 +72,13 @@
   .dtc-chip { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; font-family: 'Courier New', monospace; padding: 4px 10px; border-radius: 99px; background: var(--blue-bg); border: 1px solid var(--blue-border); color: var(--blue-text); letter-spacing: 0.04em; }
   .dtc-chip button { background: none; border: none; cursor: pointer; color: var(--blue-border); font-size: 15px; line-height: 1; padding: 0 0 1px 2px; opacity: 0.7; }
   .dtc-chip button:hover { opacity: 1; }
+  /* WARRANTY DETAILS */
+  .wt-card { border-left: 3px solid var(--green-border); }
+  .wt-intro { font-size: 13px; color: var(--text2); line-height: 1.55; margin-bottom: 16px; }
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 4px; }
+  .check-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); cursor: pointer; }
+  .check-item input { width: 16px; height: 16px; accent-color: var(--green-border); cursor: pointer; }
+  .field-help { font-size: 12px; color: var(--text3); line-height: 1.45; }
   /* RECALL CARD */
   .recall-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 16px; overflow: hidden; }
   .recall-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; cursor: pointer; user-select: none; }
@@ -102,15 +114,37 @@
   .tsb-vehicles { font-size: 11px; color: var(--amber-text); opacity: 0.75; margin-bottom: 3px; }
   .tsb-desc { font-size: 12px; color: var(--amber-text); opacity: 0.85; line-height: 1.5; }
   .tsb-empty { font-size: 13px; color: var(--text3); text-align: center; padding: 20px; }
+  .tsb-disclaimer { font-size: 12px; color: var(--text3); font-style: italic; margin-bottom: 10px; }
   .hti-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--purple-border); background: var(--purple-bg); color: var(--purple-text); cursor: pointer; font-family: inherit; text-decoration: none; margin-top: 14px; transition: opacity 0.12s; }
   .hti-btn:hover { opacity: 0.8; }
   /* GENERATE */
   .generate-btn { width: 100%; padding: 13px; margin-top: 20px; background: var(--text); color: #fff; border: none; border-radius: var(--radius); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; letter-spacing: -0.01em; transition: opacity 0.12s; }
   .generate-btn:hover { opacity: 0.88; }
   .generate-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .dark .generate-btn { background: #38bdf8; color: #0f172a; }
+  .dark .generate-btn, .dark .primary-btn { background: #38bdf8; color: #0f172a; }
   .dark .vin-lookup-btn { background: #38bdf8; color: #0f172a; }
   .error-msg { font-size: 13px; color: var(--red-text); background: var(--red-bg); border: 1px solid var(--red-border); border-radius: var(--radius); padding: 10px 14px; margin-top: 12px; }
+  /* INTERVIEW */
+  .interview-card { background: var(--surface); border: 1px solid var(--amber-border); border-left: 3px solid var(--amber-border); border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 16px; }
+  .interview-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .interview-sub { font-size: 13px; color: var(--text2); margin-bottom: 18px; line-height: 1.5; }
+  .iq { margin-bottom: 16px; }
+  .iq .iq-label { font-size: 14px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; line-height: 1.45; }
+  .iq-why { font-size: 12px; color: var(--amber-text); line-height: 1.45; }
+  .iq textarea { min-height: 60px; }
+  .primary-btn { flex: 1; padding: 11px; background: var(--text); color: #fff; border: none; border-radius: var(--radius); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.12s; }
+  .primary-btn:hover { opacity: 0.88; }
+  .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  /* AUDIT */
+  .audit-box { border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 12px; border: 1px solid; }
+  .audit-ready { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+  .audit-needs { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+  .audit-check { background: var(--surface2); border-color: var(--border2); color: var(--text2); }
+  .audit-head { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+  .audit-pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: 0.05em; }
+  .audit-sub { font-size: 13px; margin-top: 6px; line-height: 1.5; opacity: 0.9; }
+  .audit-list { margin: 8px 0 0 18px; font-size: 13px; line-height: 1.55; }
+  .audit-list li { margin-bottom: 3px; }
   /* RESULTS */
   .results-header { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
   .c-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 12px; overflow: hidden; }
@@ -122,11 +156,13 @@
   .c-complaint .c-card-header { border-left: 3px solid var(--blue-border); }
   .c-cause .c-card-header { border-left: 3px solid var(--green-border); }
   .c-correction .c-card-header { border-left: 3px solid var(--amber-border); }
-  .c-card-body { padding: 14px 16px; font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-wrap; }
+  .c-card-body { padding: 14px 16px; font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-wrap; outline: none; }
+  .c-card-body:focus { background: var(--surface2); }
+  .edit-hint { font-size: 12px; color: var(--text3); margin: -4px 0 10px; }
   .copy-btn { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); font-family: inherit; transition: all 0.12s; }
   .copy-btn:hover { background: var(--surface2); }
   .copy-btn.copied { color: var(--green-text); border-color: var(--green-border); background: var(--green-bg); }
-  .bottom-row { display: flex; gap: 10px; margin-top: 8px; }
+  .bottom-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
   .copy-all-btn { flex: 1; padding: 11px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); font-family: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; transition: background 0.12s; }
   .copy-all-btn:hover { background: var(--surface2); }
   .regen-btn { padding: 11px 20px; background: transparent; border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 14px; color: var(--text2); cursor: pointer; transition: background 0.12s; }
@@ -135,12 +171,6 @@
   .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
   .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
   @keyframes blink { 0%,80%,100%{opacity:0.25}40%{opacity:1} }
-  @media (max-width: 600px) {
-    .grid2, .grid3 { grid-template-columns: 1fr; }
-    .topbar { padding: 12px 16px; }
-    .layout { padding: 20px 16px 60px; }
-    .card { padding: 18px; }
-  }
   .vin-row { display: flex; gap: 8px; align-items: flex-end; }
   .vin-row .field { flex: 1; margin-bottom: 0; }
   .vin-lookup-btn { height: 39px; padding: 0 18px; font-size: 13px; font-weight: 600; font-family: inherit; background: var(--text); color: #fff; border: none; border-radius: var(--radius); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: opacity 0.12s; }
@@ -153,6 +183,13 @@
   .vin-error { font-size: 13px; color: var(--red-text); background: var(--red-bg); border: 1px solid var(--red-border); border-radius: var(--radius); padding: 8px 12px; margin-top: 8px; }
   .spin { display: inline-block; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 600px) {
+    .grid2, .grid3, .check-grid { grid-template-columns: 1fr; }
+    .topbar { padding: 12px 16px; }
+    .topbar-badge { display: none; }
+    .layout { padding: 20px 16px 60px; }
+    .card { padding: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -178,7 +215,7 @@
 
 <div class="layout">
   <div class="page-title">RO Co-pilot</div>
-  <div class="page-sub">Look up a VIN, check recalls, then generate clean professional RO documentation.</div>
+  <div class="page-sub">Look up a VIN, check recalls, then generate claim-ready RO documentation. Tech notes can be in English or Spanish — the story always comes out in English.</div>
 
   <!-- RO TYPE -->
   <div class="card">
@@ -188,13 +225,14 @@
       <button class="type-btn" onclick="setType('WT')" id="btn-WT">Warranty</button>
       <button class="type-btn" onclick="setType('IN')" id="btn-IN">Internal</button>
     </div>
+    <div class="type-note hidden" id="wt-type-note">Warranty mode checks the story the way an auditor would. If something a claim needs is missing, TekAdvisr asks the tech before writing.</div>
   </div>
 
   <!-- REPAIR CATEGORY -->
   <div class="card">
     <div class="section-label">Repair Category</div>
     <div class="field">
-      <label>Common Repair Type (pre-fills fields below)</label>
+      <label>Common Repair Type (shows examples in the fields below)</label>
       <select id="preset" onchange="applyPreset()">
         <option value="">— Select a category —</option>
         <optgroup label="Drivetrain">
@@ -260,7 +298,7 @@
 
   <!-- VIN LOOKUP -->
   <div class="card">
-    <div class="section-label">VIN Lookup <span style="font-weight:400;font-size:11px;color:var(--text3);text-transform:none;letter-spacing:0;">— auto-fills vehicle info &amp; checks open recalls</span></div>
+    <div class="section-label">VIN Lookup <span class="note">— auto-fills vehicle info &amp; checks open recalls</span></div>
     <div class="vin-row">
       <div class="field">
         <label>VIN (17 characters)</label>
@@ -274,7 +312,7 @@
   <!-- VEHICLE INFO -->
   <div class="card">
     <div class="section-label">Vehicle Info</div>
-    <div class="grid3" style="margin-bottom:14px;">
+    <div class="grid3 mb14">
       <div class="field"><label>Year</label><input id="year" type="text" placeholder="2022" maxlength="4" oninput="scheduleRecallLookup()"></div>
       <div class="field"><label>Make</label><input id="make" type="text" placeholder="Hyundai" oninput="scheduleRecallLookup()"></div>
       <div class="field"><label>Model</label><input id="model" type="text" placeholder="Tucson" oninput="scheduleRecallLookup()"></div>
@@ -304,6 +342,7 @@
       <div id="recall-results"><div class="recall-wait">Waiting for vehicle info...</div></div>
 
       <div class="subsection-label" style="margin-top:24px;">Common Hyundai TSB Reference</div>
+      <div class="tsb-disclaimer">Quick reference only — confirm the current TSB number and procedure on HyundaiDealer.com before putting it on an RO.</div>
       <div class="field" style="margin-bottom:10px;">
         <input id="tsb-search" type="text" placeholder="Search TSBs — engine, IVT, Theta, sunroof, blend door..." oninput="renderTsbs()">
       </div>
@@ -333,95 +372,118 @@
 
   <!-- WHAT HAPPENED -->
   <div class="card">
-    <div class="section-label">What Happened</div>
-    <div class="field" style="margin-bottom:14px;">
+    <div class="section-label">What Happened <span class="note">— English, Spanish, or shop shorthand is fine</span></div>
+    <div class="field mb14">
       <label>Customer Concern</label>
       <textarea id="complaint" placeholder="e.g. car makes a clicking noise when turning left going slow"></textarea>
     </div>
-    <div class="field" style="margin-bottom:14px;">
+    <div class="field mb14">
       <label>Tech Findings (Cause)</label>
       <textarea id="cause" placeholder="e.g. found front left CV axle boot torn, grease loss, clicking on articulation"></textarea>
     </div>
-    <div class="field" style="margin-bottom:14px;">
+    <div class="field mb14">
       <label>Repair Performed (Correction)</label>
       <textarea id="correction" placeholder="e.g. replaced front left CV axle assembly, test drove, noise resolved"></textarea>
     </div>
     <div class="field">
-      <label>Parts / Labor Op Codes (optional)</label>
+      <label id="parts-label">Parts / Labor Op Codes (optional)</label>
       <input id="parts" type="text" placeholder="e.g. CV axle #49500-1234, op code 0395">
     </div>
-    <button class="generate-btn" onclick="generate()" id="gen-btn">Generate 3 Cs</button>
-    <div id="error-area"></div>
   </div>
+
+  <!-- WARRANTY DETAILS (Warranty mode only) -->
+  <div class="card wt-card hidden" id="wt-card">
+    <div class="section-label">Warranty Details <span class="note">— what an auditor looks for</span></div>
+    <div class="wt-intro">Fill in what the tech actually did. Leave anything blank that wasn't done — TekAdvisr will never add tests, values, or verification steps that aren't entered here or in the notes above.</div>
+
+    <div class="grid2 mb14">
+      <div class="field">
+        <label>Concern Verified?</label>
+        <select id="wt-verified">
+          <option value="">— Select —</option>
+          <option value="Yes — technician duplicated the concern">Yes — duplicated the concern</option>
+          <option value="Yes — confirmed through DTC / scan data">Yes — confirmed by DTC / data</option>
+          <option value="Yes — confirmed by visual inspection">Yes — confirmed visually</option>
+          <option value="No — could not duplicate">No — could not duplicate</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>How It Was Verified</label>
+        <input id="wt-how" type="text" placeholder="e.g. road test 25–35 mph light throttle, felt shudder">
+      </div>
+    </div>
+
+    <div class="field mb14">
+      <label>DTC Status &amp; Freeze Frame</label>
+      <input id="wt-dtcstatus" type="text" placeholder="e.g. P0302 current, P0300 history — freeze frame 2,100 rpm, 41 mph">
+    </div>
+
+    <div class="field mb14">
+      <label>Diagnostic Steps &amp; Test Results</label>
+      <textarea id="wt-diag" placeholder="e.g. GDS self-diag. Cyl 2 misfire count 45/1000 rev. Swapped coils 2↔3 — misfire moved to cyl 3. Coil 2 secondary resistance open (spec 6–9 kΩ)."></textarea>
+      <div class="field-help">Measured values and specs are what make a cause defensible.</div>
+    </div>
+
+    <div class="grid2 mb14">
+      <div class="field">
+        <label>Causal Part</label>
+        <input id="wt-part" type="text" placeholder="e.g. Ignition coil, cylinder 2">
+      </div>
+      <div class="field">
+        <label>Causal Part Number</label>
+        <input id="wt-partno" type="text" placeholder="e.g. 27300-2M300">
+      </div>
+    </div>
+
+    <div class="field mb14">
+      <label>Failure Mode</label>
+      <input id="wt-failure" type="text" placeholder="e.g. open secondary winding — no spark output">
+    </div>
+
+    <div class="grid2 mb14">
+      <div class="field">
+        <label>TSB / Campaign / Procedure</label>
+        <input id="wt-tsb" type="text" placeholder="e.g. TSB 20-01-017H, or 'shop manual'">
+      </div>
+      <div class="field">
+        <label>Labor Op Code</label>
+        <input id="wt-opcode" type="text" placeholder="e.g. 27300R00">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Repair Verification Performed</label>
+      <div class="check-grid">
+        <label class="check-item"><input type="checkbox" class="wt-v" value="Road tested — concern no longer present">Road test — concern gone</label>
+        <label class="check-item"><input type="checkbox" class="wt-v" value="Cleared DTCs and rechecked — no codes returned">Codes cleared &amp; rechecked</label>
+        <label class="check-item"><input type="checkbox" class="wt-v" value="Verified with GDS live data">Verified with GDS data</label>
+        <label class="check-item"><input type="checkbox" class="wt-v" value="Leak check performed — no leaks">Leak check — no leaks</label>
+        <label class="check-item"><input type="checkbox" class="wt-v" value="Operational / function test passed">Function test passed</label>
+        <label class="check-item"><input type="checkbox" class="wt-v" value="Calibration / relearn / initialization completed">Calibration / relearn done</label>
+      </div>
+      <input id="wt-vnote" type="text" style="margin-top:10px;" placeholder="Other verification (optional) — e.g. 15-mile road test with customer's conditions">
+    </div>
+  </div>
+
+  <!-- GENERATE -->
+  <button class="generate-btn" onclick="startGenerate()" id="gen-btn" style="margin-top:0;">Generate 3 Cs</button>
+  <div id="error-area"></div>
+  <div style="height:20px;"></div>
 
   <div id="results"></div>
 </div>
 
 <script>
 const WORKER_URL = 'https://tekadvisr-api.miguelt0904.workers.dev';
+const MODEL = 'claude-sonnet-5-5';
 
 let roType = 'CP';
 let dtcList = [];
 let recallTimer = null;
 let panelOpen = false;
 let activeCat = 'all';
-
-/* ─── VIN LOOKUP ─────────────────────────────────────────────── */
-async function lookupVin() {
-  const vin = document.getElementById('vin-input').value.trim();
-  const resultEl = document.getElementById('vin-result');
-  const btn = document.getElementById('vin-btn');
-  if (vin.length !== 17) {
-    resultEl.innerHTML = '<div class="vin-error">Please enter a full 17-character VIN.</div>';
-    return;
-  }
-  btn.disabled = true;
-  btn.textContent = 'Looking up...';
-  resultEl.innerHTML = '<div class="vin-status"><span class="spin">↻</span> Decoding VIN...</div>';
-  try {
-    const resp = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevin/${vin}?format=json`);
-    const data = await resp.json();
-    const vals = {};
-    data.Results.forEach(r => { if (r.Value && r.Value !== 'Not Applicable' && r.Value !== null && r.Value !== '0') vals[r.Variable] = r.Value; });
-    const year = vals['Model Year'] || '';
-    const make = vals['Make'] || '';
-    const model = vals['Model'] || '';
-    const trim = vals['Trim'] || '';
-    const displ = vals['Displacement (L)'] ? vals['Displacement (L)'] + 'L' : '';
-    const cyls = vals['Engine Number of Cylinders'] ? vals['Engine Number of Cylinders'] + '-cyl' : '';
-    const driveType = vals['Drive Type'] || '';
-    const engineStr = [displ, cyls, trim, driveType].filter(Boolean).join(' ');
-    if (!year && !make && !model) {
-      resultEl.innerHTML = '<div class="vin-error">Could not decode that VIN. Double-check and try again.</div>';
-      btn.disabled = false; btn.textContent = 'Look Up'; return;
-    }
-    if (year) document.getElementById('year').value = year;
-    if (make) document.getElementById('make').value = make.charAt(0).toUpperCase() + make.slice(1).toLowerCase();
-    if (model) document.getElementById('model').value = model;
-    if (engineStr) document.getElementById('engine').value = engineStr;
-    const chips = [[year,'Year'],[make,'Make'],[model,'Model'],[trim,'Trim'],[displ,'Engine'],[driveType,'Drive']].filter(d => d[0]);
-    resultEl.innerHTML = `<div class="vin-chips">${chips.map(d => `<div class="vin-chip"><strong>${d[1]}:</strong> ${d[0]}</div>`).join('')}</div><div class="vin-status"><span class="spin">↻</span> Checking for open recalls...</div>`;
-    scheduleRecallLookup();
-    if (make && model && year) {
-      setTimeout(async () => {
-        try {
-          const rResp = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&modelYear=${encodeURIComponent(year)}`);
-          const rData = await rResp.json();
-          const count = (rData.results || []).length;
-          const status = count > 0
-            ? `⚠ ${count} open recall${count > 1 ? 's' : ''} found — see Recalls &amp; TSBs panel below`
-            : `✓ No open NHTSA recalls found for this vehicle`;
-          resultEl.innerHTML = `<div class="vin-chips">${chips.map(d => `<div class="vin-chip"><strong>${d[1]}:</strong> ${d[0]}</div>`).join('')}</div><div class="vin-status">${status}</div>`;
-        } catch(e) { /* silent fail */ }
-      }, 1200);
-    }
-  } catch(e) {
-    resultEl.innerHTML = '<div class="vin-error">VIN decode failed. Check your connection and try again.</div>';
-  }
-  btn.disabled = false; btn.textContent = 'Look Up';
-}
-
-
+let currentQuestions = [];
+let lastOpts = {};
 
 /* ─── TSB DATA ──────────────────────────────────────────────── */
 const TSBS = [
@@ -494,7 +556,16 @@ const CATS = [
   { id:'body', label:'Body' },
 ];
 
-/* ─── PRESETS ─────────────────────────────────────────────── */
+/* ─── PRESETS ─────────────────────────────────────────────────
+   Repair presets now set EXAMPLES (placeholders) only, so generic
+   text never ends up in a story. Maintenance presets still fill
+   the fields because routine services have no diagnosis to prove. */
+const MAINT_KEYS = ['oil_change','multi_point','tire_rotation','spark_plugs','flush'];
+const DEFAULT_PH = {
+  c:'e.g. car makes a clicking noise when turning left going slow',
+  f:'e.g. found front left CV axle boot torn, grease loss, clicking on articulation',
+  r:'e.g. replaced front left CV axle assembly, test drove, noise resolved'
+};
 const PRESETS = {
   cv_axle:{hint:'CV axle: clicking on turns, boot damage',c:'clicking or popping noise when turning',f:'CV axle boot torn / grease loss / joint wear on articulation',r:'replaced CV axle assembly, road tested, noise resolved'},
   transmission_slipping:{hint:'Transmission: slipping, delayed engagement, harsh shifts',c:'vehicle hesitates or slips between gears',f:'transmission fluid burnt / clutch pack wear / solenoid fault',r:'performed transmission service / replaced solenoid, verified shift quality'},
@@ -542,40 +613,112 @@ window.addEventListener('DOMContentLoaded', () => {
   renderTsbs();
 });
 
+/* ─── VIN LOOKUP ─────────────────────────────────────────────── */
+async function lookupVin() {
+  const vin = document.getElementById('vin-input').value.trim();
+  const resultEl = document.getElementById('vin-result');
+  const btn = document.getElementById('vin-btn');
+  if (vin.length !== 17) {
+    resultEl.innerHTML = '<div class="vin-error">Please enter a full 17-character VIN.</div>';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Looking up...';
+  resultEl.innerHTML = '<div class="vin-status"><span class="spin">↻</span> Decoding VIN...</div>';
+  try {
+    const resp = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevin/${vin}?format=json`);
+    const data = await resp.json();
+    const vals = {};
+    data.Results.forEach(r => { if (r.Value && r.Value !== 'Not Applicable' && r.Value !== null && r.Value !== '0') vals[r.Variable] = r.Value; });
+    const year = vals['Model Year'] || '';
+    const make = vals['Make'] || '';
+    const model = vals['Model'] || '';
+    const trim = vals['Trim'] || '';
+    const displ = vals['Displacement (L)'] ? vals['Displacement (L)'] + 'L' : '';
+    const cyls = vals['Engine Number of Cylinders'] ? vals['Engine Number of Cylinders'] + '-cyl' : '';
+    const driveType = vals['Drive Type'] || '';
+    const engineStr = [displ, cyls, trim, driveType].filter(Boolean).join(' ');
+    if (!year && !make && !model) {
+      resultEl.innerHTML = '<div class="vin-error">Could not decode that VIN. Double-check and try again.</div>';
+      btn.disabled = false; btn.textContent = 'Look Up'; return;
+    }
+    if (year) document.getElementById('year').value = year;
+    if (make) document.getElementById('make').value = make.charAt(0).toUpperCase() + make.slice(1).toLowerCase();
+    if (model) document.getElementById('model').value = model;
+    if (engineStr) document.getElementById('engine').value = engineStr;
+    const chips = [[year,'Year'],[make,'Make'],[model,'Model'],[trim,'Trim'],[displ,'Engine'],[driveType,'Drive']].filter(d => d[0]);
+    const chipHtml = `<div class="vin-chips">${chips.map(d => `<div class="vin-chip"><strong>${d[1]}:</strong> ${escHtml(d[0])}</div>`).join('')}</div>`;
+    resultEl.innerHTML = chipHtml + `<div class="vin-status"><span class="spin">↻</span> Checking for open recalls...</div>`;
+    scheduleRecallLookup();
+    if (make && model && year) {
+      setTimeout(async () => {
+        try {
+          const rResp = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&modelYear=${encodeURIComponent(year)}`);
+          const rData = await rResp.json();
+          const count = (rData.results || []).length;
+          const status = count > 0
+            ? `⚠ ${count} open recall${count > 1 ? 's' : ''} found — see Recalls &amp; TSBs panel below`
+            : `✓ No open NHTSA recalls found for this vehicle`;
+          resultEl.innerHTML = chipHtml + `<div class="vin-status">${status}</div>`;
+        } catch(e) { /* silent fail */ }
+      }, 1200);
+    }
+  } catch(e) {
+    resultEl.innerHTML = '<div class="vin-error">VIN decode failed. Check your connection and try again.</div>';
+  }
+  btn.disabled = false; btn.textContent = 'Look Up';
+}
+
 /* ─── RO TYPE ───────────────────────────────────────────────── */
 function setType(t) {
   roType = t;
   ['CP','WT','IN'].forEach(x => {
     document.getElementById('btn-'+x).className = 'type-btn'+(x===t?' active-'+x.toLowerCase():'');
   });
+  const wt = t === 'WT';
+  document.getElementById('wt-card').classList.toggle('hidden', !wt);
+  document.getElementById('wt-type-note').classList.toggle('hidden', !wt);
+  document.getElementById('parts-label').textContent = wt ? 'Other Parts Replaced (optional)' : 'Parts / Labor Op Codes (optional)';
+  document.getElementById('gen-btn').textContent = wt ? 'Review & Generate Warranty Story' : 'Generate 3 Cs';
 }
 
 /* ─── PRESET ────────────────────────────────────────────────── */
 function applyPreset() {
   const val = document.getElementById('preset').value;
   const hint = document.getElementById('preset-hint');
-  if (!val || !PRESETS[val]) { hint.textContent=''; return; }
+  const c = document.getElementById('complaint'), f = document.getElementById('cause'), r = document.getElementById('correction');
+  if (!val || !PRESETS[val]) {
+    hint.textContent = '';
+    c.placeholder = DEFAULT_PH.c; f.placeholder = DEFAULT_PH.f; r.placeholder = DEFAULT_PH.r;
+    return;
+  }
   const p = PRESETS[val];
-  hint.textContent = p.hint;
-  const c=document.getElementById('complaint'), f=document.getElementById('cause'), r=document.getElementById('correction');
-  if (!c.value) c.value=p.c;
-  if (!f.value) f.value=p.f;
-  if (!r.value) r.value=p.r;
+  if (MAINT_KEYS.includes(val)) {
+    hint.textContent = p.hint + ' — routine service, fields filled in.';
+    if (!c.value) c.value = p.c;
+    if (!f.value) f.value = p.f;
+    if (!r.value) r.value = p.r;
+  } else {
+    hint.textContent = p.hint + ' — the fields show examples. Enter what the tech actually found and did.';
+    c.placeholder = 'e.g. ' + p.c;
+    f.placeholder = 'e.g. ' + p.f;
+    r.placeholder = 'e.g. ' + p.r;
+  }
 }
 
 /* ─── DTC ───────────────────────────────────────────────────── */
 function addDtc() {
-  const input=document.getElementById('dtc-input');
-  const raw=input.value.trim().toUpperCase();
+  const input = document.getElementById('dtc-input');
+  const raw = input.value.trim().toUpperCase();
   if (!raw) return;
-  raw.split(/[\s,;]+/).filter(Boolean).forEach(c=>{ if (!dtcList.includes(c)) dtcList.push(c); });
-  input.value='';
+  raw.split(/[\s,;]+/).filter(Boolean).forEach(c => { if (/^[A-Z0-9-]+$/.test(c) && !dtcList.includes(c)) dtcList.push(c); });
+  input.value = '';
   renderChips();
 }
-function removeDtc(code) { dtcList=dtcList.filter(c=>c!==code); renderChips(); }
+function removeDtc(code) { dtcList = dtcList.filter(c => c !== code); renderChips(); }
 function renderChips() {
   document.getElementById('dtc-chips').innerHTML = dtcList.length
-    ? dtcList.map(c=>`<div class="dtc-chip">${c}<button onclick="removeDtc('${c}')">&times;</button></div>`).join('')
+    ? dtcList.map(c => `<div class="dtc-chip">${c}<button onclick="removeDtc('${c}')">&times;</button></div>`).join('')
     : '';
 }
 
@@ -592,36 +735,36 @@ function scheduleRecallLookup() {
 }
 
 async function fetchRecalls() {
-  const year=document.getElementById('year').value.trim();
-  const make=document.getElementById('make').value.trim();
-  const model=document.getElementById('model').value.trim();
+  const year = document.getElementById('year').value.trim();
+  const make = document.getElementById('make').value.trim();
+  const model = document.getElementById('model').value.trim();
 
-  if (!year||!make||!model||year.length<4) {
+  if (!year || !make || !model || year.length < 4) {
     setBadge('wait','—');
-    document.getElementById('recall-subtitle').textContent='Enter year, make, and model above to auto-check recalls';
+    document.getElementById('recall-subtitle').textContent = 'Enter year, make, and model above to auto-check recalls';
     return;
   }
 
   setBadge('loading','Checking...');
-  document.getElementById('recall-subtitle').textContent=`Checking recalls for ${year} ${make} ${model}...`;
+  document.getElementById('recall-subtitle').textContent = `Checking recalls for ${year} ${make} ${model}...`;
   if (!panelOpen) togglePanel();
 
   try {
-    const url=`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&modelYear=${encodeURIComponent(year)}`;
-    const resp=await fetch(url);
-    const data=await resp.json();
-    const results=data.results||[];
+    const url = `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&modelYear=${encodeURIComponent(year)}`;
+    const resp = await fetch(url);
+    const data = await resp.json();
+    const results = data.results || [];
 
-    if (results.length===0) {
+    if (results.length === 0) {
       setBadge('clear','No recalls');
-      document.getElementById('recall-subtitle').textContent=`No active recalls — ${year} ${make} ${model}`;
-      document.getElementById('recall-results').innerHTML=`<div class="recall-none">No active NHTSA recalls found for the ${year} ${make} ${model}.</div>`;
+      document.getElementById('recall-subtitle').textContent = `No active recalls — ${year} ${make} ${model}`;
+      document.getElementById('recall-results').innerHTML = `<div class="recall-none">No active NHTSA recalls found for the ${escHtml(year)} ${escHtml(make)} ${escHtml(model)}.</div>`;
     } else {
       setBadge('alert',`${results.length} recall${results.length>1?'s':''}`);
-      document.getElementById('recall-subtitle').textContent=`${results.length} active recall${results.length>1?'s':''} — ${year} ${make} ${model}`;
-      document.getElementById('recall-results').innerHTML=results.map(r=>`
+      document.getElementById('recall-subtitle').textContent = `${results.length} active recall${results.length>1?'s':''} — ${year} ${make} ${model}`;
+      document.getElementById('recall-results').innerHTML = results.map(r => `
         <div class="recall-item">
-          <div class="recall-item-num">${r.NHTSACampaignNumber||'N/A'} &nbsp;•&nbsp; ${escHtml(r.Component||'')}</div>
+          <div class="recall-item-num">${escHtml(r.NHTSACampaignNumber||'N/A')} &nbsp;•&nbsp; ${escHtml(r.Component||'')}</div>
           <div class="recall-item-title">${escHtml((r.Summary||r.Consequence||'Recall').substring(0,120))}</div>
           <div class="recall-item-desc">${escHtml((r.Consequence||'').substring(0,200))}${(r.Consequence||'').length>200?'...':''}</div>
           ${r.Remedy?`<div class="recall-item-remedy"><strong>Remedy:</strong> ${escHtml(r.Remedy.substring(0,200))}${r.Remedy.length>200?'...':''}</div>`:''}
@@ -630,38 +773,38 @@ async function fetchRecalls() {
     }
   } catch(e) {
     setBadge('wait','Error');
-    document.getElementById('recall-subtitle').textContent='Could not reach NHTSA — check internet connection';
-    document.getElementById('recall-results').innerHTML=`<div class="recall-wait">Unable to fetch recall data. Check internet connection and try again.</div>`;
+    document.getElementById('recall-subtitle').textContent = 'Could not reach NHTSA — check internet connection';
+    document.getElementById('recall-results').innerHTML = `<div class="recall-wait">Unable to fetch recall data. Check internet connection and try again.</div>`;
   }
 }
 
-function setBadge(type,text) {
-  const b=document.getElementById('recall-badge');
-  b.className=`recall-badge badge-${type}`;
-  b.textContent=text;
+function setBadge(type, text) {
+  const b = document.getElementById('recall-badge');
+  b.className = `recall-badge badge-${type}`;
+  b.textContent = text;
 }
 
 /* ─── TSB ───────────────────────────────────────────────────── */
 function buildTabs() {
-  document.getElementById('tsb-tabs').innerHTML=CATS.map(c=>
+  document.getElementById('tsb-tabs').innerHTML = CATS.map(c =>
     `<button class="tsb-tab${c.id==='all'?' active':''}" onclick="setTsbCat('${c.id}',this)">${c.label}</button>`
   ).join('');
 }
-function setTsbCat(id,btn) {
-  activeCat=id;
-  document.querySelectorAll('.tsb-tab').forEach(b=>b.classList.remove('active'));
+function setTsbCat(id, btn) {
+  activeCat = id;
+  document.querySelectorAll('.tsb-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderTsbs();
 }
 function renderTsbs() {
-  const q=(document.getElementById('tsb-search')?.value||'').toLowerCase();
-  const list=TSBS.filter(t=>{
-    const catOk=activeCat==='all'||t.cat===activeCat;
-    const qOk=!q||[t.num,t.title,t.vehicles,t.desc].join(' ').toLowerCase().includes(q);
-    return catOk&&qOk;
+  const q = (document.getElementById('tsb-search')?.value || '').toLowerCase();
+  const list = TSBS.filter(t => {
+    const catOk = activeCat === 'all' || t.cat === activeCat;
+    const qOk = !q || [t.num,t.title,t.vehicles,t.desc].join(' ').toLowerCase().includes(q);
+    return catOk && qOk;
   });
-  document.getElementById('tsb-list').innerHTML=list.length
-    ? list.map(t=>`
+  document.getElementById('tsb-list').innerHTML = list.length
+    ? list.map(t => `
         <div class="tsb-item">
           <div class="tsb-top">
             <div class="tsb-title">${escHtml(t.title)}</div>
@@ -673,127 +816,333 @@ function renderTsbs() {
     : '<div class="tsb-empty">No TSBs match your search.</div>';
 }
 
-/* ─── GENERATE ──────────────────────────────────────────────── */
-async function generate() {
-  const year=document.getElementById('year').value.trim();
-  const make=document.getElementById('make').value.trim();
-  const model=document.getElementById('model').value.trim();
-  const mileage=document.getElementById('mileage').value.trim();
-  const engine=document.getElementById('engine').value.trim();
-  const complaint=document.getElementById('complaint').value.trim();
-  const cause=document.getElementById('cause').value.trim();
-  const correction=document.getElementById('correction').value.trim();
-  const parts=document.getElementById('parts').value.trim();
-  const pv=document.getElementById('preset').value;
-  const pl=pv&&PRESETS[pv]?PRESETS[pv].hint:'';
+/* ─── COLLECT INPUTS ────────────────────────────────────────── */
+function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
-  document.getElementById('error-area').innerHTML='';
-  if (!complaint||!cause||!correction) {
-    document.getElementById('error-area').innerHTML='<div class="error-msg">Please fill in the customer concern, tech findings, and repair performed before generating.</div>';
+function collectInputs() {
+  const pv = val('preset');
+  return {
+    year: val('year'), make: val('make'), model: val('model'),
+    mileage: val('mileage'), engine: val('engine'),
+    complaint: val('complaint'), cause: val('cause'), correction: val('correction'),
+    parts: val('parts'),
+    category: pv && PRESETS[pv] ? PRESETS[pv].hint : '',
+    dtcs: dtcList.slice(),
+    wt: {
+      verified: val('wt-verified'),
+      how: val('wt-how'),
+      dtcStatus: val('wt-dtcstatus'),
+      diag: val('wt-diag'),
+      part: val('wt-part'),
+      partNo: val('wt-partno'),
+      failure: val('wt-failure'),
+      tsb: val('wt-tsb'),
+      opCode: val('wt-opcode'),
+      verifs: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value),
+      vnote: val('wt-vnote'),
+    }
+  };
+}
+
+/* ─── PROMPTS ───────────────────────────────────────────────── */
+function show(v) { return v ? v : '(not entered)'; }
+
+function vehicleBlock(d) {
+  const vehicle = [d.year, d.make, d.model, d.engine].filter(Boolean).join(' ') || 'Not specified';
+  return [
+    'Vehicle: ' + vehicle,
+    'Mileage: ' + show(d.mileage),
+    'DTCs entered: ' + (d.dtcs.length ? d.dtcs.join(', ') : 'none'),
+    d.category ? 'Repair category: ' + d.category : '',
+    d.parts ? 'Parts / op codes: ' + d.parts : '',
+  ].filter(Boolean).join('\n');
+}
+
+const SHARED_RULES = `HARD RULES — never break these:
+1. Use ONLY facts found in the input. Never invent or "fill in" measurements, specs, test results, tools used, part numbers, TSB or campaign numbers, procedures, or verification steps. If the tech did not say it was done, it was not done.
+2. Only mention a road test, code clear, leak check, or any other verification if the tech's input says it was performed.
+3. Tech notes may be English, Spanish, or a mix, and may use shop shorthand. Translate and clean them up faithfully into professional English. Do not add meaning that is not there.
+4. No vague wording: never write "bad", "faulty", "broken", "went out", "not working right", or "failed" on its own. Name the specific condition the tech described.
+5. Past tense for work performed. Third person. No first person, no marketing language, no filler.`;
+
+function buildStandardPrompt(d) {
+  const typeLabel = roType === 'IN' ? 'Internal' : 'Customer Pay';
+  return `You are a professional automotive service writer at a franchise dealership. Write the 3 Cs (Complaint, Cause, Correction) for a ${typeLabel} repair order.
+
+${vehicleBlock(d)}
+
+Tech input:
+- Customer concern: ${d.complaint}
+- Tech findings (cause): ${d.cause}
+- Repair performed (correction): ${d.correction}
+
+${SHARED_RULES}
+
+FORMAT:
+- COMPLAINT: Customer's perspective. Start with "Customer states". No DTCs. 1-3 sentences.
+- CAUSE: Technician's findings. Reference the entered DTCs if any. Technical and precise. 1-3 sentences.
+- CORRECTION: What was done, past tense, plus only the verification the tech reported. 1-3 sentences.
+${roType === 'IN' ? '- INTERNAL RO: concise and factual.' : ''}
+
+Also add short review notes in "audit.flags" ONLY for real problems (for example: the correction does not address the cause, or a key detail is unclear). Empty array if none.
+
+Respond ONLY with valid JSON, no markdown:
+{"mode":"story","complaint":"...","cause":"...","correction":"...","audit":{"status":"ok","flags":[]}}`;
+}
+
+function buildWarrantyPrompt(d, opts, allowQuestions) {
+  const w = d.wt;
+  const verifList = w.verifs.length ? w.verifs.join('; ') : 'none checked';
+  const qaBlock = (opts.qa && opts.qa.length)
+    ? 'Follow-up answers from the technician (treat as tech input; a blank answer means it was NOT done or is unknown):\n' +
+      opts.qa.map((x, i) => `Q${i+1}: ${x.q}\nA${i+1}: ${x.a || '(no answer)'}`).join('\n')
+    : '';
+
+  const stepRule = allowQuestions
+    ? `DECIDE FIRST:
+If checklist item B, D, E, or H is missing, or too vague to survive an audit, DO NOT write the story yet. Instead return:
+{"mode":"questions","questions":[{"q":"...","why":"..."}]}
+- 2 to 4 questions, most important first, about THIS repair only.
+- Each "q" is short and specific, like a warranty administrator asking the tech (e.g. "What was the fuel pressure reading, and what is the spec?").
+- Each "why" is one short line on why the auditor needs it.
+- Write the questions in the same language the tech used in the notes (Spanish if the notes are mostly Spanish).
+- Do not ask about things already answered in the input.
+If nothing critical is missing, write the story instead.`
+    : `Questions are NOT allowed this time. Write the story now using only what is available, and list every remaining gap in audit.flags.`;
+
+  return `You are a senior warranty administrator at a Hyundai dealership writing the 3 Cs story for a WARRANTY repair order. The manufacturer's warranty auditors will read this story. Claims get charged back when the story does not prove the failure, does not identify the causal part and how it failed, or claims work that is not documented.
+
+${vehicleBlock(d)}
+
+Tech notes:
+- Customer concern: ${d.complaint}
+- Tech findings (cause): ${d.cause}
+- Repair performed (correction): ${d.correction}
+
+Warranty details entered by the tech:
+- Concern verified: ${show(w.verified)}
+- How verified: ${show(w.how)}
+- DTC status / freeze frame: ${show(w.dtcStatus)}
+- Diagnostic steps and test results: ${show(w.diag)}
+- Causal part: ${show(w.part)}
+- Causal part number: ${show(w.partNo)}
+- Failure mode: ${show(w.failure)}
+- TSB / campaign / procedure followed: ${show(w.tsb)}
+- Labor op code: ${show(w.opCode)}
+- Repair verification performed (ONLY these were done): ${verifList}
+- Other verification: ${show(w.vnote)}
+
+${qaBlock}
+
+${SHARED_RULES}
+6. Never cite a TSB, campaign, or bulletin number unless the tech entered it.
+
+WARRANTY CHECKLIST — a claim-ready story has all of these:
+A. Specific customer concern (what, when, under what conditions).
+B. Technician verified or duplicated the concern, and how.
+C. DTCs with status (current/history), if any were present.
+D. Diagnostic path: the tests performed and their results, with measured values against spec where it applies.
+E. Causal part named (with part number if given) and its specific failure mode.
+F. TSB / campaign / service manual procedure referenced if one was followed.
+G. Correction that repairs the causal part identified in the cause.
+H. Verification that the repair fixed the concern — only what was actually performed.
+
+${stepRule}
+
+STORY FORMAT (when writing):
+- COMPLAINT: Starts with "Customer states". The concern in the customer's terms, specific. No DTCs, no diagnosis.
+- CAUSE: Starts with how the technician verified the concern. Then DTCs and status, diagnostic steps and results, then the causal part and its failure mode. Reference the TSB/procedure if one was entered.
+- CORRECTION: Past tense. What was replaced or repaired (causal part, part number if given), procedure followed if entered, then only the verification actually performed.
+- No sentence limit — complete enough to defend the claim, no filler. Usually 2-6 sentences per section.
+
+AUDIT (when writing):
+- "status": "claim_ready" only if A, B, D, E, G and H are all clearly supported by the input. Otherwise "needs_info".
+- "flags": one short, actionable line per missing or weak item, written to the tech (e.g. "No measured value supports the cause — add the test reading and spec."). Empty array if claim_ready.
+
+Respond ONLY with valid JSON, no markdown. Story shape:
+{"mode":"story","complaint":"...","cause":"...","correction":"...","audit":{"status":"claim_ready","flags":[]}}`;
+}
+
+/* ─── API ───────────────────────────────────────────────────── */
+async function callClaude(prompt) {
+  const resp = await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: MODEL, max_tokens: 1500, messages: [{ role: 'user', content: prompt }] })
+  });
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error.message || 'API error');
+  const raw = data.content?.find(b => b.type === 'text')?.text || '';
+  const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+  if (s < 0 || e < s) throw new Error('Unexpected response from AI. Try again.');
+  return JSON.parse(raw.slice(s, e + 1));
+}
+
+/* ─── GENERATE ──────────────────────────────────────────────── */
+function startGenerate() { generate({}); }
+
+function setBusy(busy, label) {
+  const btn = document.getElementById('gen-btn');
+  btn.disabled = busy;
+  if (busy) btn.innerHTML = `${label} <span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>`;
+  else btn.textContent = roType === 'WT' ? 'Review & Generate Warranty Story' : 'Generate 3 Cs';
+  document.querySelectorAll('#results button').forEach(b => b.disabled = busy);
+}
+
+async function generate(opts = {}) {
+  lastOpts = opts;
+  const d = collectInputs();
+  const errArea = document.getElementById('error-area');
+  errArea.innerHTML = '';
+  if (!d.complaint || !d.cause || !d.correction) {
+    errArea.innerHTML = '<div class="error-msg">Please fill in the customer concern, tech findings, and repair performed before generating.</div>';
     return;
   }
 
-  const btn=document.getElementById('gen-btn');
-  btn.disabled=true;
-  btn.innerHTML='Generating <span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>';
-  document.getElementById('results').innerHTML='';
+  const isWT = roType === 'WT';
+  const allowQuestions = isWT && !opts.force;
+  setBusy(true, allowQuestions ? 'Reviewing like an auditor' : 'Writing');
 
-  const typeLabel=roType==='CP'?'Customer Pay':roType==='WT'?'Warranty':'Internal';
-  const vehicleStr=[year,make,model,engine].filter(Boolean).join(' ')||'Not specified';
-  const dtcStr=dtcList.length>0?`DTC codes: ${dtcList.join(', ')}`:'No DTC codes';
-
-  const prompt=`You are a professional automotive service writer. Write clean, concise, professional 3 Cs for a vehicle repair order.
-
-RO Type: ${typeLabel}
-Vehicle: ${vehicleStr}
-${mileage?'Mileage: '+mileage:''}
-${dtcStr}
-${pl?'Repair category: '+pl:''}
-${parts?'Parts / Op codes: '+parts:''}
-
-Tech input:
-- Customer complaint: ${complaint}
-- Cause (tech findings): ${cause}
-- Correction (repair performed): ${correction}
-
-Rules:
-- COMPLAINT: Customer perspective. Start with "Customer states..." or "Customer reports...". No DTC codes here. 1-3 sentences.
-- CAUSE: Technician perspective. What was found on inspection. If DTCs present (${dtcList.join(', ')||'none'}), reference them specifically. Technical and precise. 1-3 sentences.
-- CORRECTION: What was done. Past tense. Include road test verification. 1-3 sentences.
-${roType==='WT'?'- WARRANTY: Factual and precise. Reference the defect clearly.':''}
-${roType==='IN'?'- INTERNAL: Concise and factual.':''}
-
-Respond ONLY with a valid JSON object with exactly three keys: "complaint", "cause", "correction". No markdown, no preamble.`;
+  const prompt = isWT ? buildWarrantyPrompt(d, opts, allowQuestions) : buildStandardPrompt(d);
 
   try {
-    const resp=await fetch(WORKER_URL,{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json'
-      },
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1000,messages:[{role:'user',content:prompt}]})
-    });
-    const data=await resp.json();
-    if (data.error) throw new Error(data.error.message);
-    const raw=data.content?.find(b=>b.type==='text')?.text||'';
-    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
-    renderResults(parsed);
+    const r = await callClaude(prompt);
+    if (allowQuestions && r.mode === 'questions' && Array.isArray(r.questions) && r.questions.length) {
+      renderInterview(r.questions);
+    } else if (r.complaint && r.cause && r.correction) {
+      renderResults(r);
+    } else {
+      throw new Error('The AI response was incomplete. Try again.');
+    }
   } catch(e) {
-    document.getElementById('error-area').innerHTML=`<div class="error-msg">Error: ${e.message||'Unknown error. Check internet connection and try again.'}</div>`;
+    errArea.innerHTML = `<div class="error-msg">Error: ${escHtml(e.message || 'Unknown error. Check internet connection and try again.')}</div>`;
   }
-  btn.disabled=false;
-  btn.textContent='Generate 3 Cs';
+  setBusy(false);
+}
+
+/* ─── INTERVIEW ─────────────────────────────────────────────── */
+function renderInterview(questions) {
+  currentQuestions = questions.slice(0, 4).map(q => typeof q === 'string' ? { q, why: '' } : q);
+  const el = document.getElementById('results');
+  el.innerHTML = `
+    <div class="interview-card">
+      <div class="interview-title">Before writing this — a warranty auditor would ask:</div>
+      <div class="interview-sub">Answer what you can. If something wasn't done, leave it blank — don't guess. The answers go straight into the story.</div>
+      ${currentQuestions.map((q, i) => `
+        <div class="field iq">
+          <label class="iq-label" for="iq-${i}">${i + 1}. ${escHtml(q.q)}</label>
+          ${q.why ? `<div class="iq-why">${escHtml(q.why)}</div>` : ''}
+          <textarea id="iq-${i}" rows="2"></textarea>
+        </div>`).join('')}
+      <div class="bottom-row">
+        <button class="primary-btn" onclick="submitInterview()">Write Story With These Answers</button>
+        <button class="regen-btn" onclick="submitInterview()" title="Writes the story now and lists what's missing">Skip — Write &amp; Flag Gaps</button>
+      </div>
+    </div>`;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const first = document.getElementById('iq-0');
+  if (first) setTimeout(() => first.focus({ preventScroll: true }), 300);
+}
+
+function submitInterview() {
+  const qa = currentQuestions.map((q, i) => ({ q: q.q, a: (document.getElementById('iq-' + i)?.value || '').trim() }));
+  generate({ qa, force: true });
 }
 
 /* ─── RESULTS ───────────────────────────────────────────────── */
-function renderResults({complaint,cause,correction}) {
-  const items=[
-    {key:'complaint',label:'C1 — Complaint',css:'c-complaint',text:complaint},
-    {key:'cause',label:'C2 — Cause',css:'c-cause',text:cause},
-    {key:'correction',label:'C3 — Correction',css:'c-correction',text:correction}
+const VAGUE_RE = /\b(bad|faulty|broken|went out|not working right|messed up)\b/gi;
+
+function vagueFlags(r) {
+  const found = new Set();
+  [r.complaint, r.cause, r.correction].forEach(t => {
+    (String(t || '').match(VAGUE_RE) || []).forEach(m => found.add(m.toLowerCase()));
+  });
+  return Array.from(found).map(w => `Vague wording "${w}" — edit to name the specific failure.`);
+}
+
+function renderAudit(r) {
+  const aiFlags = (r.audit && Array.isArray(r.audit.flags)) ? r.audit.flags.filter(Boolean).map(String) : [];
+  const vague = vagueFlags(r);
+  const flags = aiFlags.concat(vague);
+
+  if (roType === 'WT') {
+    const ready = r.audit && r.audit.status === 'claim_ready' && flags.length === 0;
+    if (ready) {
+      return `<div class="audit-box audit-ready">
+        <div class="audit-head"><span class="audit-pill">Claim-ready</span> Story covers verification, diagnosis, causal part, and repair verification.</div>
+        <div class="audit-sub">Still read it before it goes on the RO — you know the repair, the AI doesn't.</div>
+      </div>`;
+    }
+    return `<div class="audit-box audit-needs">
+      <div class="audit-head"><span class="audit-pill">Needs info</span> Fix these before submitting the claim</div>
+      <ul class="audit-list">${(flags.length ? flags : ['Story is missing items an auditor expects — review the inputs.']).map(f => `<li>${escHtml(f)}</li>`).join('')}</ul>
+      <div class="audit-sub">Add the missing details to the inputs above and regenerate, or edit the story directly.</div>
+    </div>`;
+  }
+
+  if (!flags.length) return '';
+  return `<div class="audit-box audit-check">
+    <div class="audit-head"><span class="audit-pill">Review</span> Worth a second look</div>
+    <ul class="audit-list">${flags.map(f => `<li>${escHtml(f)}</li>`).join('')}</ul>
+  </div>`;
+}
+
+function renderResults(r) {
+  const items = [
+    { key:'complaint',  label:'C1 — Complaint',  css:'c-complaint',  text:r.complaint },
+    { key:'cause',      label:'C2 — Cause',      css:'c-cause',      text:r.cause },
+    { key:'correction', label:'C3 — Correction', css:'c-correction', text:r.correction }
   ];
-  document.getElementById('results').innerHTML=`
-    <div class="results-header">Generated 3 Cs</div>
-    ${items.map(i=>`
+  const el = document.getElementById('results');
+  el.innerHTML = `
+    <div class="results-header">${roType === 'WT' ? 'Warranty Story' : 'Generated 3 Cs'}</div>
+    ${renderAudit(r)}
+    <div class="edit-hint">Click any section to edit before copying.</div>
+    ${items.map(i => `
       <div class="c-card ${i.css}">
         <div class="c-card-header">
           <span class="c-label">${i.label}</span>
           <button class="copy-btn" onclick="copyText('${i.key}',this)">Copy</button>
         </div>
-        <div class="c-card-body" id="text-${i.key}">${escHtml(i.text)}</div>
+        <div class="c-card-body" id="text-${i.key}" contenteditable="true" spellcheck="true">${escHtml(i.text)}</div>
       </div>`).join('')}
     <div class="bottom-row">
-      <button class="copy-all-btn" onclick="copyAll()">Copy All 3 Cs</button>
-      <button class="regen-btn" onclick="generate()">Regenerate</button>
+      <button class="copy-all-btn" onclick="copyAll(this)">Copy All 3 Cs</button>
+      <button class="regen-btn" onclick="generate(lastOpts)">Regenerate</button>
+      ${roType === 'WT' ? '<button class="regen-btn" onclick="startGenerate()">Start Review Over</button>' : ''}
     </div>
     <div style="height:24px;"></div>`;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ─── UTILS ─────────────────────────────────────────────────── */
-function escHtml(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-async function copyText(key,btn) {
-  const el=document.getElementById('text-'+key);
+function escHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+async function copyText(key, btn) {
+  const el = document.getElementById('text-' + key);
   if (!el) return;
-  await navigator.clipboard.writeText(el.textContent);
-  btn.textContent='Copied!'; btn.classList.add('copied');
-  setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1600);
+  await navigator.clipboard.writeText(el.innerText.trim());
+  btn.textContent = 'Copied!'; btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
 }
-async function copyAll() {
-  const labels={complaint:'COMPLAINT',cause:'CAUSE',correction:'CORRECTION'};
-  const all=['complaint','cause','correction'].map(k=>{
-    const el=document.getElementById('text-'+k);
-    return el?`${labels[k]}:\n${el.textContent}`:'';
+async function copyAll(btn) {
+  const labels = { complaint:'COMPLAINT', cause:'CAUSE', correction:'CORRECTION' };
+  const all = ['complaint','cause','correction'].map(k => {
+    const el = document.getElementById('text-' + k);
+    return el ? `${labels[k]}:\n${el.innerText.trim()}` : '';
   }).filter(Boolean).join('\n\n');
   await navigator.clipboard.writeText(all);
+  if (btn) { const t = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = t; }, 1600); }
 }
+
 /* ─── DARK MODE ──────────────────────────────────────────────── */
 function toggleDark() {
   const isDark = document.documentElement.classList.toggle('dark');
   document.getElementById('dark-btn').textContent = isDark ? '☀️' : '🌙';
-  localStorage.setItem('tekadvisr-theme', isDark ? 'dark' : 'light');
+  try { localStorage.setItem('tekadvisr-theme', isDark ? 'dark' : 'light'); } catch(e) {}
 }
 (function initTheme() {
-  const saved = localStorage.getItem('tekadvisr-theme');
+  let saved = null;
+  try { saved = localStorage.getItem('tekadvisr-theme'); } catch(e) {}
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   if (saved === 'dark' || (!saved && prefersDark)) {
     document.documentElement.classList.add('dark');
