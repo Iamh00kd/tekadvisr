@@ -441,11 +441,15 @@
 
     <div class="card c-sec c-sec-1">
       <div class="c-sec-tag">C1 · Concern</div>
-      <div class="field mb18">
-        <div class="label-row"><label for="complaint">What's the customer's concern?</label><button class="mic-btn" data-for="complaint" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+      <div class="field">
+        <div class="label-row"><label for="complaint">Customer concern <span class="opt">as written on the RO</span></label><button class="mic-btn" data-for="complaint" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
         <textarea id="complaint" placeholder="e.g. car shakes at idle and the check engine light is on, worse when cold"></textarea>
       </div>
-      <div class="field">
+    </div>
+
+    <div class="card c-sec c-sec-2">
+      <div class="c-sec-tag">C2 · Cause</div>
+      <div class="field mb18">
         <label>Concern verified <span class="opt">check all that apply</span></label>
         <input type="hidden" id="wt-verified">
         <div class="check-grid" id="verified-chips">
@@ -456,10 +460,6 @@
         </div>
         <input id="wt-how" type="text" class="mt10" placeholder="How? e.g. idled cold 5 min, felt shake, MIL on">
       </div>
-    </div>
-
-    <div class="card c-sec c-sec-2">
-      <div class="c-sec-tag">C2 · Cause</div>
       <div class="field mb18">
         <div class="label-row"><label for="cause">What did the tech find? Include the tests and readings.</label><button class="mic-btn" data-for="cause" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
         <textarea id="cause" rows="4" placeholder="e.g. GDS self-diag, cyl 2 misfire count 45/1000. Swapped coils 2 and 3, misfire moved to cyl 3. Coil 2 secondary resistance open, spec 6–9 kΩ."></textarea>
@@ -1013,7 +1013,7 @@ ${SHARED_RULES}
 9. Routine maintenance (oil change, rotation, scheduled service, inspection) has no failure to prove. For those, items B, D, and E do not apply: do not ask about them, and do not flag them.
 
 WARRANTY CHECKLIST — a claim-ready story has all of these:
-A. Specific customer concern (what, when, under what conditions).
+A. Customer concern as written on the RO.
 B. Technician verified or duplicated the concern, and how.
 C. DTCs with status (current/history), if any were present.
 D. Diagnostic path: the tests performed and their results, with measured values against spec where it applies.
@@ -1025,7 +1025,7 @@ H. Verification that the repair fixed the concern — only what was actually per
 ${stepRule}
 
 STORY FORMAT (when writing):
-- COMPLAINT: Starts with "Customer states". The concern in the customer's terms, specific. No DTCs, no diagnosis.
+- COMPLAINT: Starts with "Customer states". This is the concern as written on the repair order: keep its meaning and wording, only clean up grammar and translate to English if needed. Do not add symptoms, conditions, or detail that is not in it. No DTCs, no diagnosis, no verification (verification belongs in the cause).
 - CAUSE: Starts with how the technician verified the concern. Then DTCs and status, diagnostic steps and results, then the causal part and its failure mode. Reference the TSB/procedure if one was entered.
 - CORRECTION: Past tense. What was replaced or repaired (causal part, part number if given), procedure followed if entered, then only the verification actually performed.
 - No sentence limit — complete enough to defend the claim, no filler. Usually 2-6 sentences per section.
