@@ -183,6 +183,65 @@
   .vin-error { font-size: 13px; color: var(--red-text); background: var(--red-bg); border: 1px solid var(--red-border); border-radius: var(--radius); padding: 8px 12px; margin-top: 8px; }
   .spin { display: inline-block; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── GUIDED STEPS ── */
+  .stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .step-dot { display: flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; font-family: inherit; padding: 4px 2px; color: var(--text3); }
+  .step-dot .num { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: var(--surface); }
+  .step-dot .lbl { font-size: 13px; font-weight: 600; }
+  .step-dot.active { color: var(--text); }
+  .step-dot.active .num { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .step-dot.done .num { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+  .step-line { flex: 1; min-width: 14px; height: 1.5px; background: var(--border2); }
+  .new-ro-btn { margin-left: 10px; font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); cursor: pointer; }
+  .new-ro-btn.confirm { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+  .step-head { margin-bottom: 16px; }
+  .step-title { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .step-sub { font-size: 14px; color: var(--text2); line-height: 1.55; }
+  .type-btn.big { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border-radius: var(--radius); padding: 12px 16px; flex: 1; min-width: 160px; text-align: left; }
+  .type-btn.big strong { font-size: 15px; }
+  .type-btn.big small { font-size: 12px; font-weight: 400; opacity: 0.85; }
+  .step[data-step="2"] .field > label, .step[data-step="3"] .field > label, .label-row label { font-size: 14px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .opt { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: none; letter-spacing: 0; margin-left: 4px; }
+  .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mic-btn { border: 1px solid var(--border2); background: var(--surface); border-radius: 99px; width: 34px; height: 30px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+  .mic-btn.live { background: var(--red-bg); border-color: var(--red-border); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(163,45,45,0.15); } }
+  .mic-note { font-size: 12px; color: var(--text2); margin-top: 12px; display: flex; align-items: center; gap: 6px; }
+  .lang-btn { font-family: inherit; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); cursor: pointer; }
+  .lang-btn.active { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pick { font-family: inherit; font-size: 14px; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); cursor: pointer; }
+  .pick.on { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+  .pick.on.no { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+  .pick-check { cursor: pointer; }
+  .pick-check input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick-check span { display: inline-block; font-size: 14px; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); }
+  .pick-check input:checked + span { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+  .pick-check input:checked + span::before { content: '✓ '; }
+  .pick-check input:focus-visible + span, .pick:focus-visible { outline: 2px solid var(--blue-border); outline-offset: 2px; }
+  details.more { border: 1px dashed var(--border2); border-radius: var(--radius); padding: 10px 14px; }
+  details.more summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text2); }
+  details.more[open] summary { margin-bottom: 4px; }
+  .mt10 { margin-top: 10px; } .mt14 { margin-top: 14px; } .mb18 { margin-bottom: 18px; }
+  .strength { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 16px; }
+  .strength-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .strength-bar { height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+  .strength-bar div { height: 100%; width: 0; background: var(--amber-border); transition: width 0.25s, background 0.25s; }
+  .strength-bar div.full { background: var(--green-border); }
+  .strength-items { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--text3); }
+  .strength-items .ok { color: var(--green-text); font-weight: 600; }
+  .step-nav { display: flex; gap: 10px; margin-top: 8px; position: sticky; bottom: 0; padding: 12px 0 16px; background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
+  .step-nav .generate-btn { margin-top: 0; flex: 1; }
+  .back-btn { padding: 13px 20px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); font-family: inherit; font-size: 15px; color: var(--text2); cursor: pointer; }
+  .busy-line { font-size: 14px; color: var(--text2); margin-bottom: 12px; }
+  .iq-quick { display: flex; gap: 6px; margin-top: 6px; }
+  .iq-quick button { font-family: inherit; font-size: 12px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); cursor: pointer; }
+  @media (max-width: 600px) {
+    .step-dot .lbl { display: none; }
+    .step-dot.active .lbl { display: inline; }
+    .type-btn.big { min-width: 100%; }
+  }
   @media (max-width: 600px) {
     .grid2, .grid3, .check-grid { grid-template-columns: 1fr; }
     .topbar { padding: 12px 16px; }
@@ -214,263 +273,285 @@
 </div>
 
 <div class="layout">
-  <div class="page-title">RO Co-pilot</div>
-  <div class="page-sub">Look up a VIN, check recalls, then generate claim-ready RO documentation. Tech notes can be in English or Spanish — the story always comes out in English.</div>
 
-  <!-- RO TYPE -->
-  <div class="card">
-    <div class="section-label">RO Type</div>
-    <div class="type-row">
-      <button class="type-btn active-cp" onclick="setType('CP')" id="btn-CP">Customer Pay</button>
-      <button class="type-btn" onclick="setType('WT')" id="btn-WT">Warranty</button>
-      <button class="type-btn" onclick="setType('IN')" id="btn-IN">Internal</button>
-    </div>
-    <div class="type-note hidden" id="wt-type-note">Warranty mode checks the story the way an auditor would. If something a claim needs is missing, TekAdvisr asks the tech before writing.</div>
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper">
+    <button class="step-dot" data-go="1" onclick="goStep(1)"><span class="num">1</span><span class="lbl">Vehicle</span></button>
+    <span class="step-line"></span>
+    <button class="step-dot" data-go="2" onclick="goStep(2)"><span class="num">2</span><span class="lbl">What happened</span></button>
+    <span class="step-line wt-only hidden"></span>
+    <button class="step-dot wt-only hidden" data-go="3" onclick="goStep(3)"><span class="num">3</span><span class="lbl">Warranty proof</span></button>
+    <span class="step-line"></span>
+    <button class="step-dot" data-go="4" onclick="goStep(4)"><span class="num" id="story-num">3</span><span class="lbl">Story</span></button>
+    <button class="new-ro-btn" onclick="newRo()" title="Clear everything and start a new RO">+ New RO</button>
   </div>
 
-  <!-- REPAIR CATEGORY -->
-  <div class="card">
-    <div class="section-label">Repair Category</div>
-    <div class="field">
-      <label>Common Repair Type (shows examples in the fields below)</label>
-      <select id="preset" onchange="applyPreset()">
-        <option value="">— Select a category —</option>
-        <optgroup label="Drivetrain">
-          <option value="cv_axle">CV axle / clicking on turns</option>
-          <option value="transmission_slipping">Transmission slipping / rough shift</option>
-          <option value="transfer_case">Transfer case / 4WD issue</option>
-          <option value="wheel_bearing">Wheel bearing noise</option>
-          <option value="differential">Differential noise / leak</option>
-        </optgroup>
-        <optgroup label="Engine">
-          <option value="oil_consumption">Oil consumption / low oil</option>
-          <option value="engine_misfire">Engine misfire / rough idle</option>
-          <option value="no_start">No start / hard start</option>
-          <option value="overheating">Overheating / cooling system</option>
-          <option value="timing_chain">Timing chain noise / rattle</option>
-          <option value="valve_cover">Valve cover gasket leak</option>
-        </optgroup>
-        <optgroup label="Brakes">
-          <option value="brake_noise">Brake noise / squeal / grind</option>
-          <option value="brake_pedal">Brake pedal soft / pulsation</option>
-          <option value="abs_light">ABS / stability light on</option>
-        </optgroup>
-        <optgroup label="Electrical">
-          <option value="battery_drain">Battery drain / no start</option>
-          <option value="check_engine">Check engine light on</option>
-          <option value="infotainment">Infotainment / Bluetooth issue</option>
-          <option value="hvac_electric">HVAC / blower not working</option>
-          <option value="camera_sensor">Camera / sensor malfunction</option>
-        </optgroup>
-        <optgroup label="Steering &amp; Suspension">
-          <option value="power_steering">Power steering noise / heavy</option>
-          <option value="struts_shocks">Struts / shocks / clunk over bumps</option>
-          <option value="alignment">Pulls to one side / alignment</option>
-          <option value="tie_rod">Tie rod / steering play</option>
-        </optgroup>
-        <optgroup label="HVAC">
-          <option value="ac_no_cool">A/C not cooling</option>
-          <option value="heat_no_work">Heater not working</option>
-          <option value="ac_noise">A/C compressor noise</option>
-        </optgroup>
-        <optgroup label="Leaks">
-          <option value="oil_leak">Oil leak</option>
-          <option value="coolant_leak">Coolant leak</option>
-          <option value="power_steering_leak">Power steering fluid leak</option>
-          <option value="fuel_leak">Fuel leak / smell</option>
-        </optgroup>
-        <optgroup label="NVH">
-          <option value="nvh_general">General NVH — rattle / squeak / vibration</option>
-          <option value="exhaust_noise">Exhaust noise / leak</option>
-          <option value="wind_noise">Wind noise / door seal</option>
-        </optgroup>
-        <optgroup label="Maintenance">
-          <option value="oil_change">Oil and filter change</option>
-          <option value="multi_point">Multi-point inspection</option>
-          <option value="tire_rotation">Tire rotation / balance</option>
-          <option value="spark_plugs">Spark plug replacement</option>
-          <option value="flush">Fluid flush (coolant / brake / trans)</option>
-        </optgroup>
-      </select>
-      <div class="preset-hint" id="preset-hint"></div>
+  <!-- ═══════════ STEP 1: VEHICLE ═══════════ -->
+  <section class="step" data-step="1">
+    <div class="step-head">
+      <div class="step-title">What kind of RO, and what vehicle?</div>
+      <div class="step-sub">Scan or type the VIN. TekAdvisr fills in the vehicle and checks for open recalls.</div>
     </div>
-  </div>
 
-  <!-- VIN LOOKUP -->
-  <div class="card">
-    <div class="section-label">VIN Lookup <span class="note">— auto-fills vehicle info &amp; checks open recalls</span></div>
-    <div class="vin-row">
-      <div class="field">
-        <label>VIN (17 characters)</label>
-        <input id="vin-input" type="text" placeholder="e.g. 5NPE24AF1MH012345" maxlength="17" oninput="this.value=this.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')lookupVin()">
+    <div class="card">
+      <div class="section-label">RO Type</div>
+      <div class="type-row">
+        <button class="type-btn big active-cp" onclick="setType('CP')" id="btn-CP"><strong>Customer Pay</strong><small>Clean, professional story</small></button>
+        <button class="type-btn big" onclick="setType('WT')" id="btn-WT"><strong>Warranty</strong><small>Audit-proof story, asks for proof</small></button>
+        <button class="type-btn big" onclick="setType('IN')" id="btn-IN"><strong>Internal</strong><small>Short and factual</small></button>
       </div>
-      <button class="vin-lookup-btn" onclick="lookupVin()" id="vin-btn">Look Up</button>
+      <div class="type-note hidden" id="wt-type-note">Warranty mode checks the story the way an auditor would. You'll get one extra step for the proof, and if anything a claim needs is still missing, TekAdvisr asks before it writes.</div>
     </div>
-    <div id="vin-result"></div>
-  </div>
 
-  <!-- VEHICLE INFO -->
-  <div class="card">
-    <div class="section-label">Vehicle Info</div>
-    <div class="grid3 mb14">
-      <div class="field"><label>Year</label><input id="year" type="text" placeholder="2022" maxlength="4" oninput="scheduleRecallLookup()"></div>
-      <div class="field"><label>Make</label><input id="make" type="text" placeholder="Hyundai" oninput="scheduleRecallLookup()"></div>
-      <div class="field"><label>Model</label><input id="model" type="text" placeholder="Tucson" oninput="scheduleRecallLookup()"></div>
-    </div>
-    <div class="grid2">
-      <div class="field"><label>Mileage</label><input id="mileage" type="text" placeholder="43,200"></div>
-      <div class="field"><label>Engine / Trim (optional)</label><input id="engine" type="text" placeholder="2.5L AWD Limited"></div>
-    </div>
-  </div>
-
-  <!-- RECALLS + TSB PANEL -->
-  <div class="recall-card">
-    <div class="recall-header" onclick="togglePanel()">
-      <div>
-        <div class="recall-title">Recalls &amp; TSBs</div>
-        <div class="recall-subtitle" id="recall-subtitle">Enter year, make, and model above to auto-check recalls</div>
+    <div class="card">
+      <div class="section-label">Vehicle</div>
+      <div class="vin-row">
+        <div class="field">
+          <label>VIN (17 characters)</label>
+          <input id="vin-input" type="text" inputmode="text" autocapitalize="characters" placeholder="e.g. 5NPE24AF1MH012345" maxlength="17" oninput="this.value=this.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,''); if(this.value.length===17) lookupVin()" onkeydown="if(event.key==='Enter')lookupVin()">
+        </div>
+        <button class="vin-lookup-btn" onclick="lookupVin()" id="vin-btn">Look Up</button>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span class="recall-badge badge-wait" id="recall-badge">—</span>
-        <span class="recall-toggle" id="recall-toggle">▼</span>
+      <div id="vin-result"></div>
+
+      <div class="grid3 mt14">
+        <div class="field"><label>Year</label><input id="year" type="text" inputmode="numeric" placeholder="2022" maxlength="4" oninput="scheduleRecallLookup()"></div>
+        <div class="field"><label>Make</label><input id="make" type="text" placeholder="Hyundai" oninput="scheduleRecallLookup()"></div>
+        <div class="field"><label>Model</label><input id="model" type="text" placeholder="Tucson" oninput="scheduleRecallLookup()"></div>
+      </div>
+      <div class="grid2 mt14">
+        <div class="field"><label>Mileage</label><input id="mileage" type="text" inputmode="numeric" placeholder="43,200"></div>
+        <div class="field"><label>Engine / Trim <span class="opt">optional</span></label><input id="engine" type="text" placeholder="2.5L AWD Limited"></div>
       </div>
     </div>
 
-    <div class="recall-body" id="recall-body">
-
-      <div class="subsection-label">Active NHTSA Recalls</div>
-      <div id="recall-results"><div class="recall-wait">Waiting for vehicle info...</div></div>
-
-      <div class="subsection-label" style="margin-top:24px;">Common Hyundai TSB Reference</div>
-      <div class="tsb-disclaimer">Quick reference only — confirm the current TSB number and procedure on HyundaiDealer.com before putting it on an RO.</div>
-      <div class="field" style="margin-bottom:10px;">
-        <input id="tsb-search" type="text" placeholder="Search TSBs — engine, IVT, Theta, sunroof, blend door..." oninput="renderTsbs()">
+    <!-- RECALLS + TSB PANEL -->
+    <div class="recall-card">
+      <div class="recall-header" onclick="togglePanel()">
+        <div>
+          <div class="recall-title">Recalls &amp; TSBs</div>
+          <div class="recall-subtitle" id="recall-subtitle">Enter year, make, and model above to auto-check recalls</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="recall-badge badge-wait" id="recall-badge">—</span>
+          <span class="recall-toggle" id="recall-toggle">▼</span>
+        </div>
       </div>
-      <div class="tsb-tabs" id="tsb-tabs"></div>
-      <div id="tsb-list"></div>
-
-      <a class="hti-btn" href="http://www.hyundaidealer.com" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Open HyundaiDealer.com
-      </a>
-
-    </div>
-  </div>
-
-  <!-- DTC CODES -->
-  <div class="card">
-    <div class="section-label">DTC Codes</div>
-    <div class="dtc-row">
-      <div class="field">
-        <label>Enter DTC Code</label>
-        <input id="dtc-input" type="text" placeholder="e.g. P0300  —  press Enter or click Add" maxlength="12" onkeydown="if(event.key==='Enter')addDtc()">
+      <div class="recall-body" id="recall-body">
+        <div class="subsection-label">Active NHTSA Recalls</div>
+        <div id="recall-results"><div class="recall-wait">Waiting for vehicle info...</div></div>
+        <div class="subsection-label" style="margin-top:24px;">Common Hyundai TSB Reference</div>
+        <div class="tsb-disclaimer">Quick reference only — confirm the current TSB number and procedure on HyundaiDealer.com before putting it on an RO.</div>
+        <div class="field" style="margin-bottom:10px;">
+          <input id="tsb-search" type="text" placeholder="Search TSBs — engine, IVT, Theta, sunroof, blend door..." oninput="renderTsbs()">
+        </div>
+        <div class="tsb-tabs" id="tsb-tabs"></div>
+        <div id="tsb-list"></div>
+        <a class="hti-btn" href="http://www.hyundaidealer.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Open HyundaiDealer.com
+        </a>
       </div>
-      <button class="dtc-add-btn" onclick="addDtc()">+ Add</button>
     </div>
-    <div class="dtc-chips" id="dtc-chips"></div>
-  </div>
+  </section>
 
-  <!-- WHAT HAPPENED -->
-  <div class="card">
-    <div class="section-label">What Happened <span class="note">— English, Spanish, or shop shorthand is fine</span></div>
-    <div class="field mb14">
-      <label>Customer Concern</label>
-      <textarea id="complaint" placeholder="e.g. car makes a clicking noise when turning left going slow"></textarea>
+  <!-- ═══════════ STEP 2: WHAT HAPPENED ═══════════ -->
+  <section class="step hidden" data-step="2">
+    <div class="step-head">
+      <div class="step-title">What happened?</div>
+      <div class="step-sub">Write it like you'd say it. English, Spanish, or shop shorthand all work. Tap 🎤 to talk instead of type.</div>
     </div>
-    <div class="field mb14">
-      <label>Tech Findings (Cause)</label>
-      <textarea id="cause" placeholder="e.g. found front left CV axle boot torn, grease loss, clicking on articulation"></textarea>
-    </div>
-    <div class="field mb14">
-      <label>Repair Performed (Correction)</label>
-      <textarea id="correction" placeholder="e.g. replaced front left CV axle assembly, test drove, noise resolved"></textarea>
-    </div>
-    <div class="field">
-      <label id="parts-label">Parts / Labor Op Codes (optional)</label>
-      <input id="parts" type="text" placeholder="e.g. CV axle #49500-1234, op code 0395">
-    </div>
-  </div>
 
-  <!-- WARRANTY DETAILS (Warranty mode only) -->
-  <div class="card wt-card hidden" id="wt-card">
-    <div class="section-label">Warranty Details <span class="note">— what an auditor looks for</span></div>
-    <div class="wt-intro">Fill in what the tech actually did. Leave anything blank that wasn't done — TekAdvisr will never add tests, values, or verification steps that aren't entered here or in the notes above.</div>
-
-    <div class="grid2 mb14">
-      <div class="field">
-        <label>Concern Verified?</label>
-        <select id="wt-verified">
-          <option value="">— Select —</option>
-          <option value="Yes — technician duplicated the concern">Yes — duplicated the concern</option>
-          <option value="Yes — confirmed through DTC / scan data">Yes — confirmed by DTC / data</option>
-          <option value="Yes — confirmed by visual inspection">Yes — confirmed visually</option>
-          <option value="No — could not duplicate">No — could not duplicate</option>
+    <div class="card">
+      <div class="field mb14">
+        <label>Quick start <span class="opt">optional</span></label>
+        <select id="preset" onchange="applyPreset()">
+          <option value="">— Pick a common repair to see examples —</option>
+          <optgroup label="Drivetrain">
+            <option value="cv_axle">CV axle / clicking on turns</option>
+            <option value="transmission_slipping">Transmission slipping / rough shift</option>
+            <option value="transfer_case">Transfer case / 4WD issue</option>
+            <option value="wheel_bearing">Wheel bearing noise</option>
+            <option value="differential">Differential noise / leak</option>
+          </optgroup>
+          <optgroup label="Engine">
+            <option value="oil_consumption">Oil consumption / low oil</option>
+            <option value="engine_misfire">Engine misfire / rough idle</option>
+            <option value="no_start">No start / hard start</option>
+            <option value="overheating">Overheating / cooling system</option>
+            <option value="timing_chain">Timing chain noise / rattle</option>
+            <option value="valve_cover">Valve cover gasket leak</option>
+          </optgroup>
+          <optgroup label="Brakes">
+            <option value="brake_noise">Brake noise / squeal / grind</option>
+            <option value="brake_pedal">Brake pedal soft / pulsation</option>
+            <option value="abs_light">ABS / stability light on</option>
+          </optgroup>
+          <optgroup label="Electrical">
+            <option value="battery_drain">Battery drain / no start</option>
+            <option value="check_engine">Check engine light on</option>
+            <option value="infotainment">Infotainment / Bluetooth issue</option>
+            <option value="hvac_electric">HVAC / blower not working</option>
+            <option value="camera_sensor">Camera / sensor malfunction</option>
+          </optgroup>
+          <optgroup label="Steering &amp; Suspension">
+            <option value="power_steering">Power steering noise / heavy</option>
+            <option value="struts_shocks">Struts / shocks / clunk over bumps</option>
+            <option value="alignment">Pulls to one side / alignment</option>
+            <option value="tie_rod">Tie rod / steering play</option>
+          </optgroup>
+          <optgroup label="HVAC">
+            <option value="ac_no_cool">A/C not cooling</option>
+            <option value="heat_no_work">Heater not working</option>
+            <option value="ac_noise">A/C compressor noise</option>
+          </optgroup>
+          <optgroup label="Leaks">
+            <option value="oil_leak">Oil leak</option>
+            <option value="coolant_leak">Coolant leak</option>
+            <option value="power_steering_leak">Power steering fluid leak</option>
+            <option value="fuel_leak">Fuel leak / smell</option>
+          </optgroup>
+          <optgroup label="NVH">
+            <option value="nvh_general">General NVH — rattle / squeak / vibration</option>
+            <option value="exhaust_noise">Exhaust noise / leak</option>
+            <option value="wind_noise">Wind noise / door seal</option>
+          </optgroup>
+          <optgroup label="Maintenance (fills the fields)">
+            <option value="oil_change">Oil and filter change</option>
+            <option value="multi_point">Multi-point inspection</option>
+            <option value="tire_rotation">Tire rotation / balance</option>
+            <option value="spark_plugs">Spark plug replacement</option>
+            <option value="flush">Fluid flush (coolant / brake / trans)</option>
+          </optgroup>
         </select>
+        <div class="preset-hint" id="preset-hint"></div>
       </div>
-      <div class="field">
-        <label>How It Was Verified</label>
-        <input id="wt-how" type="text" placeholder="e.g. road test 25–35 mph light throttle, felt shudder">
+
+      <div class="field mb14">
+        <div class="label-row"><label for="complaint">1. What's the customer's concern?</label><button class="mic-btn" data-for="complaint" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="complaint" placeholder="e.g. car makes a clicking noise when turning left going slow"></textarea>
       </div>
+      <div class="field mb14">
+        <div class="label-row"><label for="cause">2. What did the tech find?</label><button class="mic-btn" data-for="cause" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="cause" placeholder="e.g. found front left CV axle boot torn, grease loss, clicking on articulation"></textarea>
+      </div>
+      <div class="field mb14">
+        <div class="label-row"><label for="correction">3. What was done to fix it?</label><button class="mic-btn" data-for="correction" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="correction" placeholder="e.g. replaced front left CV axle assembly, test drove, noise resolved"></textarea>
+      </div>
+
+      <div class="dtc-row">
+        <div class="field">
+          <label>Trouble codes <span class="opt">optional</span></label>
+          <input id="dtc-input" type="text" autocapitalize="characters" placeholder="e.g. P0302 — press Enter to add, add several with spaces" maxlength="40" onkeydown="if(event.key==='Enter')addDtc()" onblur="addDtc()">
+        </div>
+        <button class="dtc-add-btn" onclick="addDtc()">+ Add</button>
+      </div>
+      <div class="dtc-chips" id="dtc-chips"></div>
+
+      <details class="more mt14">
+        <summary>Parts and op codes <span class="opt">optional</span></summary>
+        <div class="field mt10">
+          <label id="parts-label">Parts / Labor Op Codes</label>
+          <input id="parts" type="text" placeholder="e.g. CV axle #49500-1234, op code 0395">
+        </div>
+      </details>
+      <div class="mic-note hidden" id="mic-lang-row">Talking in: <button class="lang-btn active" data-lang="en-US" onclick="setMicLang(this)">English</button><button class="lang-btn" data-lang="es-US" onclick="setMicLang(this)">Español</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ STEP 3: WARRANTY PROOF (Warranty only) ═══════════ -->
+  <section class="step hidden" data-step="3">
+    <div class="step-head">
+      <div class="step-title">Prove it to the auditor</div>
+      <div class="step-sub">Tap what applies and fill in what the tech actually did. Leave anything blank that wasn't done. TekAdvisr never adds tests, values, or checks you didn't enter, and it will ask about anything important that's missing.</div>
     </div>
 
-    <div class="field mb14">
-      <label>DTC Status &amp; Freeze Frame</label>
-      <input id="wt-dtcstatus" type="text" placeholder="e.g. P0302 current, P0300 history — freeze frame 2,100 rpm, 41 mph">
+    <div class="strength" id="strength">
+      <div class="strength-top"><span>Claim strength</span><span id="strength-label">0 of 6</span></div>
+      <div class="strength-bar"><div id="strength-fill"></div></div>
+      <div class="strength-items" id="strength-items"></div>
     </div>
 
-    <div class="field mb14">
-      <label>Diagnostic Steps &amp; Test Results</label>
-      <textarea id="wt-diag" placeholder="e.g. GDS self-diag. Cyl 2 misfire count 45/1000 rev. Swapped coils 2↔3 — misfire moved to cyl 3. Coil 2 secondary resistance open (spec 6–9 kΩ)."></textarea>
-      <div class="field-help">Measured values and specs are what make a cause defensible.</div>
-    </div>
-
-    <div class="grid2 mb14">
-      <div class="field">
-        <label>Causal Part</label>
-        <input id="wt-part" type="text" placeholder="e.g. Ignition coil, cylinder 2">
+    <div class="card wt-card" id="wt-card">
+      <div class="field mb18">
+        <label>Was the concern verified?</label>
+        <input type="hidden" id="wt-verified">
+        <div class="chip-row" id="verified-chips">
+          <button class="pick" data-v="Yes — technician duplicated the concern" onclick="pickVerified(this)">✓ Duplicated it</button>
+          <button class="pick" data-v="Yes — confirmed through DTC / scan data" onclick="pickVerified(this)">✓ Confirmed by codes / data</button>
+          <button class="pick" data-v="Yes — confirmed by visual inspection" onclick="pickVerified(this)">✓ Saw it visually</button>
+          <button class="pick" data-v="No — could not duplicate" onclick="pickVerified(this)">✗ Could not duplicate</button>
+        </div>
+        <input id="wt-how" type="text" class="mt10" placeholder="How? e.g. road test 25–35 mph light throttle, felt shudder">
       </div>
-      <div class="field">
-        <label>Causal Part Number</label>
-        <input id="wt-partno" type="text" placeholder="e.g. 27300-2M300">
-      </div>
-    </div>
 
-    <div class="field mb14">
-      <label>Failure Mode</label>
-      <input id="wt-failure" type="text" placeholder="e.g. open secondary winding — no spark output">
-    </div>
-
-    <div class="grid2 mb14">
-      <div class="field">
-        <label>TSB / Campaign / Procedure</label>
-        <input id="wt-tsb" type="text" placeholder="e.g. TSB 20-01-017H, or 'shop manual'">
+      <div class="field mb18">
+        <div class="label-row"><label for="wt-diag">What tests were done, and what were the readings?</label><button class="mic-btn" data-for="wt-diag" onclick="toggleMic(this)" title="Talk instead of type">🎤</button></div>
+        <textarea id="wt-diag" placeholder="e.g. GDS self-diag. Cyl 2 misfire count 45/1000 rev. Swapped coils 2↔3 — misfire moved to cyl 3. Coil 2 secondary resistance open (spec 6–9 kΩ)."></textarea>
+        <div class="field-help">Readings with the spec next to them are what make a cause hold up in an audit.</div>
       </div>
-      <div class="field">
-        <label>Labor Op Code</label>
-        <input id="wt-opcode" type="text" placeholder="e.g. 27300R00">
-      </div>
-    </div>
 
-    <div class="field">
-      <label>Repair Verification Performed</label>
-      <div class="check-grid">
-        <label class="check-item"><input type="checkbox" class="wt-v" value="Road tested — concern no longer present">Road test — concern gone</label>
-        <label class="check-item"><input type="checkbox" class="wt-v" value="Cleared DTCs and rechecked — no codes returned">Codes cleared &amp; rechecked</label>
-        <label class="check-item"><input type="checkbox" class="wt-v" value="Verified with GDS live data">Verified with GDS data</label>
-        <label class="check-item"><input type="checkbox" class="wt-v" value="Leak check performed — no leaks">Leak check — no leaks</label>
-        <label class="check-item"><input type="checkbox" class="wt-v" value="Operational / function test passed">Function test passed</label>
-        <label class="check-item"><input type="checkbox" class="wt-v" value="Calibration / relearn / initialization completed">Calibration / relearn done</label>
+      <div class="grid2 mb18">
+        <div class="field">
+          <label>Which part failed?</label>
+          <input id="wt-part" type="text" placeholder="e.g. Ignition coil, cylinder 2">
+        </div>
+        <div class="field">
+          <label>How did it fail?</label>
+          <input id="wt-failure" type="text" placeholder="e.g. open secondary winding — no spark">
+        </div>
       </div>
-      <input id="wt-vnote" type="text" style="margin-top:10px;" placeholder="Other verification (optional) — e.g. 15-mile road test with customer's conditions">
-    </div>
-  </div>
 
-  <!-- GENERATE -->
-  <button class="generate-btn" onclick="startGenerate()" id="gen-btn" style="margin-top:0;">Generate 3 Cs</button>
+      <div class="field mb18">
+        <label>How was the repair verified? <span class="opt">tap all that were done</span></label>
+        <div class="chip-row">
+          <label class="pick-check"><input type="checkbox" class="wt-v" value="Road tested — concern no longer present"><span>Road test — concern gone</span></label>
+          <label class="pick-check"><input type="checkbox" class="wt-v" value="Cleared DTCs and rechecked — no codes returned"><span>Codes cleared &amp; rechecked</span></label>
+          <label class="pick-check"><input type="checkbox" class="wt-v" value="Verified with GDS live data"><span>Verified with GDS data</span></label>
+          <label class="pick-check"><input type="checkbox" class="wt-v" value="Leak check performed — no leaks"><span>Leak check — no leaks</span></label>
+          <label class="pick-check"><input type="checkbox" class="wt-v" value="Operational / function test passed"><span>Function test passed</span></label>
+          <label class="pick-check"><input type="checkbox" class="wt-v" value="Calibration / relearn / initialization completed"><span>Calibration / relearn done</span></label>
+        </div>
+        <input id="wt-vnote" type="text" class="mt10" placeholder="Anything else? e.g. 15-mile road test with customer's conditions">
+      </div>
+
+      <details class="more" id="wt-more">
+        <summary>Part number, TSB, op code, freeze frame <span class="opt">adds detail auditors like</span></summary>
+        <div class="grid2 mt14 mb14">
+          <div class="field">
+            <label>Causal part number</label>
+            <input id="wt-partno" type="text" placeholder="e.g. 27300-2M300">
+          </div>
+          <div class="field">
+            <label>Labor op code</label>
+            <input id="wt-opcode" type="text" placeholder="e.g. 27300R00">
+          </div>
+        </div>
+        <div class="field mb14">
+          <label>TSB / campaign / procedure followed</label>
+          <input id="wt-tsb" type="text" placeholder="e.g. TSB 20-01-017H, or 'shop manual'">
+        </div>
+        <div class="field">
+          <label>Code status &amp; freeze frame</label>
+          <input id="wt-dtcstatus" type="text" placeholder="e.g. P0302 current, P0300 history — freeze frame 2,100 rpm, 41 mph">
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══════════ STEP 4: STORY ═══════════ -->
+  <section class="step hidden" data-step="4">
+    <div id="results"></div>
+  </section>
+
   <div id="error-area"></div>
-  <div style="height:20px;"></div>
 
-  <div id="results"></div>
+  <!-- NAV -->
+  <div class="step-nav" id="step-nav">
+    <button class="back-btn" id="back-btn" onclick="prevStep()">← Back</button>
+    <button class="generate-btn" id="gen-btn" onclick="nextStep()">Next →</button>
+  </div>
 </div>
 
 <script>
@@ -615,6 +696,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 /* ─── VIN LOOKUP ─────────────────────────────────────────────── */
 async function lookupVin() {
+  if (document.getElementById('vin-btn').disabled) return;
   const vin = document.getElementById('vin-input').value.trim();
   const resultEl = document.getElementById('vin-result');
   const btn = document.getElementById('vin-btn');
@@ -673,13 +755,16 @@ async function lookupVin() {
 function setType(t) {
   roType = t;
   ['CP','WT','IN'].forEach(x => {
-    document.getElementById('btn-'+x).className = 'type-btn'+(x===t?' active-'+x.toLowerCase():'');
+    document.getElementById('btn-'+x).className = 'type-btn big'+(x===t?' active-'+x.toLowerCase():'');
   });
   const wt = t === 'WT';
-  document.getElementById('wt-card').classList.toggle('hidden', !wt);
   document.getElementById('wt-type-note').classList.toggle('hidden', !wt);
-  document.getElementById('parts-label').textContent = wt ? 'Other Parts Replaced (optional)' : 'Parts / Labor Op Codes (optional)';
-  document.getElementById('gen-btn').textContent = wt ? 'Review & Generate Warranty Story' : 'Generate 3 Cs';
+  document.querySelectorAll('.wt-only').forEach(e => e.classList.toggle('hidden', !wt));
+  document.getElementById('story-num').textContent = wt ? '4' : '3';
+  document.getElementById('parts-label').textContent = wt ? 'Other Parts Replaced' : 'Parts / Labor Op Codes';
+  if (!wt && currentStep === 3) currentStep = 2;
+  updateNav();
+  saveDraft();
 }
 
 /* ─── PRESET ────────────────────────────────────────────────── */
@@ -713,9 +798,9 @@ function addDtc() {
   if (!raw) return;
   raw.split(/[\s,;]+/).filter(Boolean).forEach(c => { if (/^[A-Z0-9-]+$/.test(c) && !dtcList.includes(c)) dtcList.push(c); });
   input.value = '';
-  renderChips();
+  renderChips(); saveDraft();
 }
-function removeDtc(code) { dtcList = dtcList.filter(c => c !== code); renderChips(); }
+function removeDtc(code) { dtcList = dtcList.filter(c => c !== code); renderChips(); saveDraft(); }
 function renderChips() {
   document.getElementById('dtc-chips').innerHTML = dtcList.length
     ? dtcList.map(c => `<div class="dtc-chip">${c}<button onclick="removeDtc('${c}')">&times;</button></div>`).join('')
@@ -985,8 +1070,13 @@ function setBusy(busy, label) {
   const btn = document.getElementById('gen-btn');
   btn.disabled = busy;
   if (busy) btn.innerHTML = `${label} <span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>`;
-  else btn.textContent = roType === 'WT' ? 'Review & Generate Warranty Story' : 'Generate 3 Cs';
+  else updateNav();
   document.querySelectorAll('#results button').forEach(b => b.disabled = busy);
+  const bl = document.getElementById('busy-line');
+  if (bl) bl.remove();
+  if (busy && currentStep === 4) {
+    document.getElementById('results').insertAdjacentHTML('afterbegin', `<div class="busy-line" id="busy-line">${label} <span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></div>`);
+  }
 }
 
 async function generate(opts = {}) {
@@ -995,7 +1085,10 @@ async function generate(opts = {}) {
   const errArea = document.getElementById('error-area');
   errArea.innerHTML = '';
   if (!d.complaint || !d.cause || !d.correction) {
-    errArea.innerHTML = '<div class="error-msg">Please fill in the customer concern, tech findings, and repair performed before generating.</div>';
+    goStep(2, true);
+    errArea.innerHTML = '<div class="error-msg">Fill in the customer concern, what the tech found, and what was done first.</div>';
+    const firstEmpty = ['complaint','cause','correction'].find(id => !val(id));
+    if (firstEmpty) document.getElementById(firstEmpty).focus();
     return;
   }
 
@@ -1024,6 +1117,7 @@ async function generate(opts = {}) {
 function renderInterview(questions) {
   currentQuestions = questions.slice(0, 4).map(q => typeof q === 'string' ? { q, why: '' } : q);
   const el = document.getElementById('results');
+  goStep(4, true);
   el.innerHTML = `
     <div class="interview-card">
       <div class="interview-title">Before writing this — a warranty auditor would ask:</div>
@@ -1033,16 +1127,23 @@ function renderInterview(questions) {
           <label class="iq-label" for="iq-${i}">${i + 1}. ${escHtml(q.q)}</label>
           ${q.why ? `<div class="iq-why">${escHtml(q.why)}</div>` : ''}
           <textarea id="iq-${i}" rows="2"></textarea>
+          <div class="iq-quick">
+            <button onclick="quickAnswer(${i},'Not done')">Not done</button>
+            <button onclick="quickAnswer(${i},'Unknown')">Don't know</button>
+          </div>
         </div>`).join('')}
       <div class="bottom-row">
         <button class="primary-btn" onclick="submitInterview()">Write Story With These Answers</button>
         <button class="regen-btn" onclick="submitInterview()" title="Writes the story now and lists what's missing">Skip — Write &amp; Flag Gaps</button>
+        <button class="regen-btn" onclick="goStep(roType==='WT'?3:2, true)">← Edit my notes</button>
       </div>
     </div>`;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const first = document.getElementById('iq-0');
   if (first) setTimeout(() => first.focus({ preventScroll: true }), 300);
 }
+
+function quickAnswer(i, text) { const t = document.getElementById('iq-' + i); if (t) t.value = text; }
 
 function submitInterview() {
   const qa = currentQuestions.map((q, i) => ({ q: q.q, a: (document.getElementById('iq-' + i)?.value || '').trim() }));
@@ -1076,7 +1177,7 @@ function renderAudit(r) {
     return `<div class="audit-box audit-needs">
       <div class="audit-head"><span class="audit-pill">Needs info</span> Fix these before submitting the claim</div>
       <ul class="audit-list">${(flags.length ? flags : ['Story is missing items an auditor expects — review the inputs.']).map(f => `<li>${escHtml(f)}</li>`).join('')}</ul>
-      <div class="audit-sub">Add the missing details to the inputs above and regenerate, or edit the story directly.</div>
+      <div class="audit-sub">Go back and add the missing details, then rewrite. Or edit the story directly below.</div>
     </div>`;
   }
 
@@ -1094,6 +1195,7 @@ function renderResults(r) {
     { key:'correction', label:'C3 — Correction', css:'c-correction', text:r.correction }
   ];
   const el = document.getElementById('results');
+  goStep(4, true);
   el.innerHTML = `
     <div class="results-header">${roType === 'WT' ? 'Warranty Story' : 'Generated 3 Cs'}</div>
     ${renderAudit(r)}
@@ -1110,6 +1212,7 @@ function renderResults(r) {
       <button class="copy-all-btn" onclick="copyAll(this)">Copy All 3 Cs</button>
       <button class="regen-btn" onclick="generate(lastOpts)">Regenerate</button>
       ${roType === 'WT' ? '<button class="regen-btn" onclick="startGenerate()">Start Review Over</button>' : ''}
+      <button class="regen-btn" onclick="goStep(roType==='WT'?3:2, true)">← Edit my notes</button>
     </div>
     <div style="height:24px;"></div>`;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1133,6 +1236,148 @@ async function copyAll(btn) {
   await navigator.clipboard.writeText(all);
   if (btn) { const t = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = t; }, 1600); }
 }
+
+
+/* ─── STEPS ─────────────────────────────────────────────────── */
+let currentStep = 1;
+function stepList() { return roType === 'WT' ? [1,2,3,4] : [1,2,4]; }
+function goStep(n, fromCode) {
+  if (n === 4 && !fromCode && !document.getElementById('results').innerHTML.trim()) { startGenerate(); return; }
+  if (n === 3 && roType !== 'WT') n = 2;
+  currentStep = n;
+  document.querySelectorAll('.step').forEach(sec => sec.classList.toggle('hidden', +sec.dataset.step !== n));
+  if (!fromCode || n !== 4) document.getElementById('error-area').innerHTML = '';
+  updateNav();
+  if (n === 3) updateStrength();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextStep() {
+  const list = stepList(), i = list.indexOf(currentStep);
+  const next = list[i + 1];
+  if (next === 4) startGenerate(); else if (next) goStep(next);
+}
+function prevStep() {
+  const list = stepList(), i = list.indexOf(currentStep);
+  if (i > 0) goStep(list[i - 1]);
+}
+function updateNav() {
+  const list = stepList(), i = list.indexOf(currentStep);
+  document.querySelectorAll('.step-dot').forEach(d => {
+    const n = +d.dataset.go, j = list.indexOf(n);
+    d.classList.toggle('active', n === currentStep);
+    d.classList.toggle('done', j >= 0 && j < i);
+  });
+  const btn = document.getElementById('gen-btn');
+  document.getElementById('back-btn').classList.toggle('hidden', i <= 0);
+  btn.classList.toggle('hidden', currentStep === 4);
+  if (!btn.disabled) {
+    const next = list[i + 1];
+    btn.textContent = next === 4 ? (roType === 'WT' ? 'Review & Write Warranty Story' : 'Write the 3 Cs') : 'Next →';
+  }
+}
+
+/* ─── WARRANTY PROOF HELPERS ────────────────────────────────── */
+function pickVerified(b) {
+  const already = b.classList.contains('on');
+  document.querySelectorAll('#verified-chips .pick').forEach(x => x.classList.remove('on', 'no'));
+  document.getElementById('wt-verified').value = already ? '' : b.dataset.v;
+  if (!already) { b.classList.add('on'); if (b.dataset.v.startsWith('No')) b.classList.add('no'); }
+  updateStrength(); saveDraft();
+}
+function syncVerifiedChips() {
+  const v = val('wt-verified');
+  document.querySelectorAll('#verified-chips .pick').forEach(x => {
+    const on = x.dataset.v === v;
+    x.classList.toggle('on', on); x.classList.toggle('no', on && v.startsWith('No'));
+  });
+}
+function updateStrength() {
+  const w = collectInputs().wt;
+  const items = [
+    ['Concern verified', !!w.verified],
+    ['How it was verified', !!w.how],
+    ['Test readings', w.diag.length > 10],
+    ['Failed part', !!w.part],
+    ['How it failed', !!w.failure],
+    ['Repair verified', w.verifs.length > 0 || !!w.vnote],
+  ];
+  const n = items.filter(x => x[1]).length;
+  document.getElementById('strength-label').textContent = n === 6 ? 'Looks strong (6 of 6)' : `${n} of 6`;
+  const fill = document.getElementById('strength-fill');
+  fill.style.width = (n / 6 * 100) + '%';
+  fill.classList.toggle('full', n === 6);
+  document.getElementById('strength-items').innerHTML = items.map(x => `<span class="${x[1] ? 'ok' : ''}">${x[1] ? '✓' : '○'} ${x[0]}</span>`).join('');
+}
+
+/* ─── VOICE INPUT ───────────────────────────────────────────── */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recBtn = null, micLang = 'en-US';
+function setMicLang(b) {
+  micLang = b.dataset.lang;
+  document.querySelectorAll('.lang-btn').forEach(x => x.classList.toggle('active', x === b));
+}
+function toggleMic(btn) {
+  if (!SR) { alertBox('Voice input works in Chrome, Edge, and Safari. This browser does not support it.'); return; }
+  document.getElementById('mic-lang-row').classList.remove('hidden');
+  if (rec) { const same = recBtn === btn; rec.stop(); if (same) return; }
+  const target = document.getElementById(btn.dataset.for);
+  rec = new SR(); recBtn = btn;
+  rec.lang = micLang; rec.continuous = true; rec.interimResults = false;
+  rec.onresult = e => {
+    for (let k = e.resultIndex; k < e.results.length; k++) {
+      if (e.results[k].isFinal) {
+        const t = e.results[k][0].transcript.trim();
+        target.value = (target.value ? target.value.replace(/\s*$/, ' ') : '') + t;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+  };
+  rec.onend = () => { btn.classList.remove('live'); rec = null; recBtn = null; };
+  rec.onerror = ev => { if (ev.error === 'not-allowed') alertBox('Allow microphone access in your browser to use voice input.'); };
+  btn.classList.add('live');
+  rec.start();
+}
+function alertBox(msg) {
+  document.getElementById('error-area').innerHTML = `<div class="error-msg">${escHtml(msg)}</div>`;
+}
+
+/* ─── DRAFT (kept only while this tab is open) ──────────────── */
+const DRAFT_KEY = 'tekadvisr-draft';
+const DRAFT_IDS = ['vin-input','year','make','model','mileage','engine','preset','complaint','cause','correction','parts',
+  'wt-verified','wt-how','wt-diag','wt-part','wt-failure','wt-vnote','wt-partno','wt-opcode','wt-tsb','wt-dtcstatus'];
+function saveDraft() {
+  try {
+    const d = { roType, dtcs: dtcList, f: {}, v: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value) };
+    DRAFT_IDS.forEach(id => d.f[id] = document.getElementById(id)?.value || '');
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  } catch(e) {}
+}
+function loadDraft() {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch(e) {}
+  if (!d) return;
+  DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && d.f[id]) el.value = d.f[id]; });
+  document.querySelectorAll('.wt-v').forEach(x => x.checked = (d.v || []).includes(x.value));
+  dtcList = d.dtcs || []; renderChips();
+  if (d.roType) setType(d.roType);
+  if (val('preset')) applyPreset();
+  syncVerifiedChips();
+  if (val('year') && val('make') && val('model')) scheduleRecallLookup();
+}
+let newRoArmed = null;
+function newRo() {
+  const b = document.querySelector('.new-ro-btn');
+  if (!newRoArmed) {
+    b.textContent = 'Tap again to clear'; b.classList.add('confirm');
+    newRoArmed = setTimeout(() => { b.textContent = '+ New RO'; b.classList.remove('confirm'); newRoArmed = null; }, 3000);
+    return;
+  }
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch(e) {}
+  location.reload();
+}
+document.addEventListener('input', e => { saveDraft(); if (currentStep === 3) updateStrength(); });
+document.addEventListener('change', e => { saveDraft(); if (currentStep === 3) updateStrength(); });
+window.addEventListener('DOMContentLoaded', () => { loadDraft(); updateNav(); });
 
 /* ─── DARK MODE ──────────────────────────────────────────────── */
 function toggleDark() {
