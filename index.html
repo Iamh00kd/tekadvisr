@@ -271,6 +271,25 @@
     .layout { padding: 20px 16px 60px; }
     .card { padding: 18px; }
   }
+  /* ─── SIDE PANEL MODE (browser extension) ─── */
+  .panel .topbar { padding: 8px 12px; gap: 10px; }
+  .panel .topbar-logo svg { width: 24px; height: 24px; }
+  .panel .topbar-wordmark { font-size: 15px; }
+  .panel .topbar-badge, .panel .topbar-divider, .panel .topbar-sub { display: none; }
+  .panel .dark-toggle { width: 30px; height: 30px; font-size: 14px; }
+  .panel .layout { padding: 12px 10px 40px; }
+  .panel .card { padding: 14px; border-radius: var(--radius); margin-bottom: 10px; }
+  .panel .grid2, .panel .grid3, .panel .check-grid { grid-template-columns: 1fr; }
+  .panel .step-dot .lbl { display: none; }
+  .panel .step-dot.active .lbl { display: inline; }
+  .panel .meas-head { display: none !important; }
+  .panel .meas-row { grid-template-columns: 1fr 1fr 30px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .panel .meas-row .m-item { grid-column: 1 / 3; }
+  .panel .meas-row .meas-del { grid-row: 1; grid-column: 3; }
+  .panel .step-title { font-size: 17px; }
+  .panel .step-sub { font-size: 13px; }
+  .panel .bottom-row { flex-wrap: wrap; }
+  .panel .copy-all-btn { flex-basis: 100%; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -548,6 +567,9 @@
 </div>
 
 <script>
+/* Running inside the TekAdvisr browser extension side panel? */
+const IN_PANEL = (() => { try { return window.self !== window.top || new URLSearchParams(location.search).has('panel'); } catch(e) { return true; } })();
+if (IN_PANEL) document.documentElement.classList.add('panel');
 const WORKER_URL = 'https://tekadvisr-api.miguelt0904.workers.dev';
 const MODEL = 'claude-sonnet-5-5';
 
@@ -1209,10 +1231,19 @@ function renderResults(r) {
 
 /* ─── UTILS ─────────────────────────────────────────────────── */
 function escHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// Copy that also works inside the extension side panel, where the Clipboard API can be refused.
+async function writeClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return; } catch(e) {}
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  const ok = document.execCommand('copy'); ta.remove();
+  if (!ok) throw new Error('Copy was blocked. Select the text and press Ctrl+C.');
+}
 async function copyText(key, btn) {
   const el = document.getElementById('text-' + key);
   if (!el) return;
-  await navigator.clipboard.writeText(el.innerText.trim());
+  try { await writeClipboard(el.innerText.trim()); } catch(e) { alertBox(e.message); return; }
   btn.textContent = 'Copied!'; btn.classList.add('copied');
   setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
 }
@@ -1222,7 +1253,7 @@ async function copyAll(btn) {
     const el = document.getElementById('text-' + k);
     return el ? `${labels[k]}:\n${el.innerText.trim()}` : '';
   }).filter(Boolean).join('\n\n');
-  await navigator.clipboard.writeText(all);
+  try { await writeClipboard(all); } catch(e) { alertBox(e.message); return; }
   if (btn) { const t = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = t; }, 1600); }
 }
 
@@ -1332,18 +1363,19 @@ function alertBox(msg) {
 
 /* ─── DRAFT (kept only while this tab is open) ──────────────── */
 const DRAFT_KEY = 'tekadvisr-draft';
+function draftStore() { return IN_PANEL ? localStorage : sessionStorage; } // panel: survive closing the panel
 const DRAFT_IDS = ['vin-input','year','make','model','mileage','engine','preset','complaint','cause','correction','parts',
   'wt-verified','wt-how','wt-diag','wt-part','wt-failure','wt-vnote','wt-partno','wt-opcode','wt-tsb','wt-dtcstatus'];
 function saveDraft() {
   try {
     const d = { meas: measList, dtcs: dtcList, f: {}, v: Array.from(document.querySelectorAll('.wt-v:checked')).map(x => x.value) };
     DRAFT_IDS.forEach(id => d.f[id] = document.getElementById(id)?.value || '');
-    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    draftStore().setItem(DRAFT_KEY, JSON.stringify(d));
   } catch(e) {}
 }
 function loadDraft() {
   let d = null;
-  try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch(e) {}
+  try { d = JSON.parse(draftStore().getItem(DRAFT_KEY) || 'null'); } catch(e) {}
   if (!d) return;
   DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && d.f[id]) el.value = d.f[id]; });
   document.querySelectorAll('.wt-v').forEach(x => x.checked = (d.v || []).includes(x.value));
@@ -1361,7 +1393,7 @@ function newRo() {
     newRoArmed = setTimeout(() => { b.textContent = '+ New RO'; b.classList.remove('confirm'); newRoArmed = null; }, 3000);
     return;
   }
-  try { sessionStorage.removeItem(DRAFT_KEY); } catch(e) {}
+  try { draftStore().removeItem(DRAFT_KEY); } catch(e) {}
   location.reload();
 }
 document.addEventListener('input', e => { saveDraft(); if (['complaint','cause','correction'].includes(e.target.id)) document.getElementById('error-area').innerHTML = ''; if (currentStep === 2) updateStrength(); });
@@ -1455,6 +1487,23 @@ function toggleDark() {
     });
   }
 })();
+/* ─── EXTENSION BRIDGE ───────────────────────────────────────── */
+// The TekAdvisr side panel extension can send a VIN it found on the DMS page.
+window.addEventListener('message', e => {
+  if (!IN_PANEL || e.source !== window.parent) return;
+  if (!/^(chrome|moz)-extension:\/\//.test(e.origin)) return;
+  const m = e.data || {};
+  if (m.type === 'tekadvisr:vin') {
+    const vin = String(m.vin || '').toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
+    if (vin.length !== 17) return;
+    goStep(1);
+    const input = document.getElementById('vin-input');
+    input.value = vin;
+    saveDraft();
+    lookupVin();
+  }
+});
+if (IN_PANEL) window.addEventListener('DOMContentLoaded', () => { try { window.parent.postMessage({ type: 'tekadvisr:ready' }, '*'); } catch(e) {} });
 </script>
 </body>
 </html>

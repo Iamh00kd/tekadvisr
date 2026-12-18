@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TekAdvisr</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="bar">
+    <button id="grab" class="grab" title="Find the VIN on the page you have open and send it to TekAdvisr">Grab VIN from page</button>
+    <button id="more" class="icon" title="More" aria-haspopup="true" aria-expanded="false">⋯</button>
+    <div id="menu" class="menu hidden" role="menu">
+      <button id="open-site" role="menuitem">Open TekAdvisr in a full tab</button>
+      <button id="mic-setup" role="menuitem">Set up voice input (one time)</button>
+      <button id="reload" role="menuitem">Reload TekAdvisr</button>
+    </div>
+  </div>
+  <div id="status" class="status hidden" role="status"></div>
+  <iframe id="app" title="TekAdvisr" allow="clipboard-read; clipboard-write; microphone"></iframe>
+  <script src="vin.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
