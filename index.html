@@ -955,7 +955,10 @@ const SHARED_RULES = `HARD RULES — never break these:
 2. Only mention a road test, code clear, leak check, or any other verification if the tech's input says it was performed.
 3. Tech notes may be English, Spanish, or a mix, and may use shop shorthand. Translate and clean them up faithfully into professional English. Do not add meaning that is not there.
 4. No vague wording: never write "bad", "faulty", "broken", "went out", "not working right", or "failed" on its own. Name the specific condition the tech described.
-5. Past tense for work performed. Third person. No first person, no marketing language, no filler.`;
+5. Past tense for work performed. Third person. No first person, no marketing language, no filler.
+5a. The story describes ONLY work that was performed and what was found. Never write about missing, blank, or undocumented information inside the complaint, cause, or correction: no "no DTCs were entered", "no readings were recorded", "a failure mode was not documented", "not specified", "cannot be stated", "the technician did not", or anything like it. If something was not entered, leave it out of the story completely. Gaps go only in audit.flags.
+5b. Never mention the tech's inputs, notes, entries, records, the form, or this tool. Write as the finished RO story, not as a review of it.
+5c. Do not imply evidence that was not given. If the concern was confirmed with codes or scan data but no codes or values were entered, write only that the technician confirmed the concern with a scan tool; do not name codes, values, or readings.`;
 
 function buildStandardPrompt(d) {
   const typeLabel = roType === 'IN' ? 'Internal' : 'Customer Pay';
@@ -1000,7 +1003,7 @@ If checklist item B, D, E, or H is missing, or too vague to survive an audit, DO
 - Write the questions in the same language the tech used in the notes (Spanish if the notes are mostly Spanish).
 - Do not ask about things already answered in the input.
 If nothing critical is missing, write the story instead.`
-    : `Do NOT ask questions. Write the story now, organized exactly the way a warranty auditor or BAR inspector reads it (checklist A through H, in order), using only what is available. Every checklist item the input supports must appear in the story. List each item the input does not support in audit.flags.`;
+    : `Do NOT ask questions. Write the story now, organized exactly the way a warranty auditor or BAR inspector reads it (checklist A through H, in order), using only what is available. Every checklist item the input supports must appear in the story. Items the input does not support are left out of the story entirely and listed only in audit.flags.`;
 
   return `You are a senior service writer and warranty administrator at a California franchise dealership writing the 3 Cs story for a repair order. EVERY story is held to the same standard, whether the work is warranty, customer pay, or internal: it must survive a manufacturer warranty audit AND a California Bureau of Automotive Repair (BAR) review. Warranty claims get charged back when the story does not prove the failure, does not identify the causal part and how it failed, or claims work that is not documented. BAR requires every service and repair, including diagnosis, to be described clearly enough for the customer to understand what was done.
 
@@ -1050,6 +1053,7 @@ STORY FORMAT (when writing):
 - COMPLAINT: Starts with "Customer states". This is the concern as written on the repair order: keep its meaning and wording, only clean up grammar and translate to English if needed. Do not add symptoms, conditions, or detail that is not in it. No DTCs, no diagnosis, no verification (verification belongs in the cause).
 - CAUSE: Starts with how the technician verified the concern. Then DTCs and status, diagnostic steps and results, then the causal part and its failure mode. Reference the TSB/procedure if one was entered.
 - CORRECTION: Past tense. What was replaced or repaired (causal part, part number if given), procedure followed if entered, then only the verification actually performed.
+- Thin notes make a short story. A short, clean story is correct; never pad it by saying what is missing. Before answering, reread the complaint, cause, and correction and delete any sentence about what was not recorded, entered, documented, or stated.
 - No sentence limit — complete enough to defend the claim, no filler. Usually 2-6 sentences per section.
 
 AUDIT (when writing):
